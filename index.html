@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucenia — Private AI Studio</title>
+    <meta name="description" content="Private AI. One stack. Your boundary. Retrieval, models, agents, and operations — no data leaves, 90% less token spend, deploy in minutes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://lucenia.io/img/lucenia-icon.png" type="image/png">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0a1e33;
+            --navy-mid: #0f2b4a;
+            --navy-light: #163a5f;
+            --blue: #2b7ab5;
+            --blue-bright: #3d9be0;
+            --gold: #d4973f;
+            --gold-soft: rgba(212,151,63,0.12);
+            --green: #22c568;
+            --green-soft: rgba(34,197,104,0.1);
+            /* green reserved for future use only */
+            --purple: #7c5cbf;
+            --pink: #c45b7c;
+            --cyan: #2ba5b5;
+            --bg: #f7f8fb;
+            --bg-warm: #faf9f7;
+            --text: #1a2332;
+            --text-secondary: #4a5568;
+            --muted: #6b7b8f;
+            --faint: #9ca8b8;
+            --line: #e4e8ee;
+            --line-light: #eef1f5;
+            --page: 1280px;
+            --gutter: 40px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #fff; color: var(--text);
+            -webkit-font-smoothing: antialiased; line-height: 1.6;
+        }
+        .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,255,255,0.88); backdrop-filter: blur(20px) saturate(1.4);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            height: 64px; display: flex; align-items: center;
+        }
+        nav .wrap {
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%;
+        }
+        nav img { height: 26px; display: block; }
+        nav .nav-links { display: flex; align-items: center; gap: 36px; }
+        nav .nav-links a.link {
+            font-size: 13.5px; font-weight: 500; color: var(--muted);
+            text-decoration: none; transition: color 0.2s;
+        }
+        nav .nav-links a.link:hover { color: var(--navy); }
+        nav a.cta-nav {
+            font-size: 13px; font-weight: 600; color: #fff;
+            background: var(--navy); padding: 9px 22px; border-radius: 8px;
+            text-decoration: none; transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(10,30,51,0.12);
+        }
+        nav a.cta-nav:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(10,30,51,0.15); }
+
+        /* ── Hero ── */
+        .hero-wrapper {
+            background:
+                radial-gradient(circle, rgba(10,30,51,0.04) 1px, transparent 1px),
+                linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+            background-size: 24px 24px, 100% 100%;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding-top: 64px;
+        }
+        .hero {
+            text-align: center;
+            min-height: calc(100vh - 64px);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 40px 0;
+        }
+        .hero h1 {
+            font-size: 64px; font-weight: 800; line-height: 1.1;
+            letter-spacing: -0.035em; color: var(--navy); margin-bottom: 24px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .sub {
+            font-size: 20px; color: var(--text-secondary); line-height: 1.7;
+            max-width: 680px; margin: 0 auto 40px; font-weight: 400;
+        }
+        .hero .sub strong { color: var(--navy); font-weight: 700; }
+        .hero .btns {
+            display: flex; gap: 14px; justify-content: center;
+        }
+        .btn-p {
+            padding: 15px 32px; border-radius: 10px; font-size: 15px;
+            font-weight: 600; text-decoration: none; transition: all 0.2s;
+            display: inline-block;
+            background: var(--navy); color: #fff; border: 1px solid var(--navy);
+            box-shadow: 0 2px 8px rgba(10,30,51,0.15);
+        }
+        .btn-p:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(10,30,51,0.2); }
+        .btn-s {
+            padding: 15px 32px; border-radius: 10px; font-size: 15px;
+            font-weight: 600; text-decoration: none; transition: all 0.2s;
+            display: inline-block;
+            background: #fff; color: var(--navy); border: 1px solid var(--line);
+        }
+        .btn-s:hover { border-color: var(--navy); }
+
+        .proof {
+            display: flex; align-items: center; justify-content: center;
+            gap: 24px; flex-wrap: wrap;
+            font-size: 13px; color: var(--faint); font-weight: 500;
+        }
+        .proof span { display: flex; align-items: center; gap: 6px; }
+        .proof svg { opacity: 0.4; }
+        .proof .sep {
+            width: 1px; height: 16px; background: var(--line);
+        }
+
+
+        /* ── Section layout ── */
+        .section { padding: 100px 0; }
+        .section-alt { background: var(--bg); }
+        .section-dark {
+            background: var(--navy);
+            background: linear-gradient(160deg, var(--navy) 0%, #0d2440 50%, #132f4f 100%);
+        }
+
+        .eyebrow {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.14em; margin-bottom: 14px;
+            display: inline-block;
+        }
+        .eyebrow-blue { color: var(--blue); }
+        .eyebrow-gold { color: var(--gold); }
+        .eyebrow-green { color: var(--blue); }
+
+        h2.sec-title {
+            font-size: 34px; font-weight: 800; line-height: 1.15;
+            letter-spacing: -0.025em; color: var(--navy); margin-bottom: 16px;
+        }
+        h2.sec-title em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-dark h2.sec-title { color: #fff; }
+        .section-dark h2.sec-title em {
+            background: linear-gradient(135deg, var(--gold) 0%, #e0a84e 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .sec-desc {
+            font-size: 16px; color: var(--text-secondary); line-height: 1.75;
+            max-width: 520px;
+        }
+        .section-dark .sec-desc { color: rgba(255,255,255,0.5); }
+
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head .sec-desc { margin: 0 auto; }
+
+        /* ── Split sections ── */
+        .split {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+            align-items: center;
+        }
+
+        /* ── Trust diagram ── */
+        .trust-diagram {
+            display: flex; align-items: stretch; gap: 0;
+            margin-top: 48px;
+        }
+        .td-inside {
+            flex: 3; border: 2px solid var(--blue); border-radius: 14px;
+            overflow: hidden; position: relative;
+        }
+        .td-header {
+            background: var(--navy); color: #fff; text-align: center;
+            padding: 10px 16px; font-size: 11px; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+        }
+        .td-body {
+            padding: 28px 24px;
+            background: rgba(43,122,181,0.04);
+            display: flex; gap: 20px; align-items: center;
+        }
+        .td-sources {
+            display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+        }
+        .td-src {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 14px; background: #fff;
+            border: 1px solid var(--line); border-radius: 8px;
+            font-size: 12px; font-weight: 600; color: var(--navy);
+        }
+        .td-src svg { color: var(--blue); flex-shrink: 0; }
+        .td-center {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: 12px;
+        }
+        .td-lucenia {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: #fff; border: 2px solid var(--line);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 16px rgba(10,30,51,0.08);
+        }
+        .td-lucenia img { height: 20px; }
+        .td-caps {
+            font-size: 10px; font-weight: 700; color: var(--blue);
+            text-transform: uppercase; letter-spacing: 0.06em;
+            text-align: center; line-height: 1.5;
+        }
+        .td-llm {
+            flex-shrink: 0; text-align: center;
+            padding: 16px; background: #fff;
+            border: 1px solid var(--line); border-radius: 10px;
+        }
+        .td-llm-icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(43,122,181,0.06);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 8px; color: var(--blue);
+        }
+        .td-llm strong {
+            display: block; font-size: 13px; font-weight: 700; color: var(--navy);
+        }
+        .td-llm span {
+            font-size: 10px; color: var(--faint); text-transform: uppercase;
+            letter-spacing: 0.05em; font-weight: 600;
+        }
+        .td-infra {
+            display: flex; border-top: 1px solid rgba(43,122,181,0.15);
+        }
+        .td-infra-col {
+            flex: 1; padding: 12px 16px; text-align: center;
+        }
+        .td-infra-col:first-child {
+            border-right: 1px solid rgba(43,122,181,0.15);
+        }
+        .td-infra-label {
+            font-size: 9px; font-weight: 700; color: var(--blue);
+            text-transform: uppercase; letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+        .td-infra-logos {
+            display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+            font-size: 11px; color: var(--muted); font-weight: 500;
+        }
+
+        /* Arrow connector */
+        .td-arrow {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; padding: 0 12px; flex-shrink: 0;
+        }
+        .td-arrow-line {
+            width: 48px; border-top: 2px dashed var(--gold);
+            position: relative;
+        }
+        .td-arrow-line::after {
+            content: ''; position: absolute; right: -6px; top: -6px;
+            border: 5px solid transparent;
+            border-left: 6px solid var(--gold);
+        }
+        .td-arrow-label {
+            font-size: 9px; font-weight: 700; color: var(--gold);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            margin-top: 6px; text-align: center; line-height: 1.4;
+            white-space: nowrap;
+        }
+
+        /* Outside box */
+        .td-outside {
+            flex-shrink: 0; width: 130px;
+            border: 2px solid var(--gold); border-radius: 14px;
+            overflow: hidden;
+        }
+        .td-outside .td-header {
+            background: var(--gold);
+        }
+        .td-outside-body {
+            padding: 24px 16px; text-align: center;
+            background: rgba(212,151,63,0.04);
+            height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        .td-outside-icon {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(212,151,63,0.08);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 10px; color: var(--gold);
+        }
+        .td-outside-body strong {
+            display: block; font-size: 13px; font-weight: 700; color: var(--navy);
+            margin-bottom: 2px;
+        }
+        .td-outside-body span {
+            font-size: 10px; color: var(--faint); font-weight: 500;
+        }
+
+        /* ── Tiered routing (dark section) ── */
+        .tiers { display: flex; flex-direction: column; gap: 12px; }
+        .tier {
+            display: flex; align-items: center; gap: 18px;
+            padding: 22px 24px; border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.03);
+            transition: all 0.2s;
+        }
+        .tier:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.1);
+            transform: translateX(4px);
+        }
+        .tier .badge {
+            width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 800;
+        }
+        .t1 .badge { background: rgba(43,122,181,0.12); color: var(--blue); }
+        .t2 .badge { background: rgba(212,151,63,0.12); color: var(--gold); }
+        .t3 .badge { background: rgba(196,91,124,0.12); color: var(--pink); }
+        .tier .body { flex: 1; }
+        .tier .body strong {
+            font-size: 15px; font-weight: 700; color: #fff;
+            display: block; margin-bottom: 2px;
+        }
+        .tier .body span { font-size: 12.5px; color: rgba(255,255,255,0.4); }
+        .tier .cost {
+            font-size: 18px; font-weight: 800;
+            color: rgba(255,255,255,0.15); letter-spacing: -0.02em;
+        }
+
+        .routing-stat {
+            display: flex; align-items: baseline; gap: 10px;
+            margin-top: 28px; padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .routing-stat .big {
+            font-size: 36px; font-weight: 900; letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .routing-stat .note {
+            font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.5;
+        }
+
+        /* ── Platform cards ── */
+        .grid5 {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+        }
+        .card {
+            background: #fff; border: 1px solid var(--line);
+            border-radius: 14px; padding: 28px 20px; text-align: left;
+            transition: all 0.25s;
+        }
+        .card:hover {
+            border-color: rgba(43,122,181,0.3);
+            box-shadow: 0 8px 30px rgba(43,122,181,0.08);
+            transform: translateY(-3px);
+        }
+        .card .ico {
+            width: 42px; height: 42px; border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+        }
+        .ico-b { background: rgba(43,122,181,0.08); color: var(--blue); }
+        .ico-g { background: rgba(43,122,181,0.08); color: var(--blue); }
+        .ico-v { background: rgba(124,92,191,0.08); color: var(--purple); }
+        .ico-p { background: rgba(196,91,124,0.08); color: var(--pink); }
+        .ico-c { background: rgba(43,165,181,0.08); color: var(--cyan); }
+        .card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+        .card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+        /* ── Use cases ── */
+        .grid3 {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+        }
+        .use-card {
+            padding: 32px 24px; border-radius: 14px;
+            border: 1px solid var(--line); background: #fff;
+            transition: all 0.25s;
+        }
+        .use-card:hover {
+            border-color: rgba(43,122,181,0.3);
+            box-shadow: 0 8px 30px rgba(43,122,181,0.08);
+            transform: translateY(-3px);
+        }
+        .use-card .use-icon { margin-bottom: 16px; display: block; }
+        .use-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+        .use-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+        /* ── Deploy ── */
+        .grid4 {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+        }
+        .deploy-card {
+            padding: 32px 20px; border-radius: 14px;
+            border: 1px solid var(--line); background: #fff;
+            text-align: center; transition: all 0.25s;
+        }
+        .deploy-card:hover {
+            border-color: rgba(43,122,181,0.3);
+            box-shadow: 0 8px 30px rgba(43,122,181,0.08);
+            transform: translateY(-3px);
+        }
+        .deploy-card .d-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: rgba(43,122,181,0.06);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px; color: var(--blue);
+        }
+        .deploy-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+        .deploy-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+        /* ── Credibility ── */
+        .cred-list { list-style: none; }
+        .cred-list li {
+            padding: 18px 0; border-bottom: 1px solid var(--line-light);
+            display: flex; align-items: flex-start; gap: 16px;
+            font-size: 15px; color: var(--text); line-height: 1.65;
+        }
+        .cred-list li:last-child { border-bottom: none; }
+        .cred-check {
+            width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+            background: rgba(43,122,181,0.08); color: var(--blue);
+            display: flex; align-items: center; justify-content: center;
+            margin-top: 2px;
+        }
+
+        /* ── Compliance ── */
+        .compliance {
+            padding: 48px 0;
+            border-top: 1px solid var(--line);
+        }
+        .compliance-row {
+            display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+        }
+        .c-item {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .c-badge {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--bg); border: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 800; color: var(--navy);
+        }
+        .c-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+        /* ── Bottom CTA ── */
+        .bottom-cta {
+            background: var(--navy);
+            background: linear-gradient(160deg, var(--navy) 0%, #0d2440 50%, #132f4f 100%);
+            padding: 100px 0; text-align: center;
+        }
+        .bottom-cta h2 {
+            font-size: 34px; font-weight: 800; color: #fff;
+            letter-spacing: -0.025em; margin-bottom: 16px;
+        }
+        .bottom-cta .sub {
+            font-size: 17px; color: rgba(255,255,255,0.4);
+            margin-bottom: 36px; font-weight: 400;
+        }
+        .bottom-cta .btns { display: flex; gap: 14px; justify-content: center; }
+        .bottom-cta .btn-w {
+            background: #fff; color: var(--navy); padding: 15px 32px;
+            border-radius: 10px; font-size: 15px; font-weight: 600;
+            text-decoration: none; transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .bottom-cta .btn-w:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .bottom-cta .btn-o {
+            border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.8);
+            padding: 15px 32px; border-radius: 10px; font-size: 15px;
+            font-weight: 600; text-decoration: none; background: none;
+            transition: all 0.2s;
+        }
+        .bottom-cta .btn-o:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+        /* ── Footer ── */
+        footer {
+            padding: 64px 0 48px;
+            border-top: 1px solid var(--line); background: var(--bg);
+        }
+        .foot-grid {
+            display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px;
+            margin-bottom: 48px;
+        }
+        .foot-brand img { height: 24px; margin-bottom: 14px; }
+        .foot-brand p { font-size: 13px; color: var(--faint); line-height: 1.7; }
+        .foot-col h4 {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.1em; color: var(--navy); margin-bottom: 16px;
+        }
+        .foot-col a {
+            display: block; font-size: 13.5px; color: var(--muted);
+            text-decoration: none; margin-bottom: 12px; transition: color 0.2s;
+        }
+        .foot-col a:hover { color: var(--navy); }
+        .copyright {
+            padding-top: 28px; border-top: 1px solid var(--line);
+            font-size: 12px; color: var(--faint);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 960px) {
+            :root { --gutter: 28px; }
+            .hero { padding: 140px 0 64px; }
+            .hero h1 { font-size: 42px; }
+            h2.sec-title { font-size: 32px; }
+            .split { grid-template-columns: 1fr; gap: 48px; }
+            .trust-diagram { flex-direction: column; }
+            .td-outside { width: 100%; }
+            .td-arrow { padding: 12px 0; }
+            .td-arrow-line { width: 0; height: 32px; border-top: none; border-left: 2px dashed var(--gold); }
+            .td-arrow-line::after { right: auto; top: auto; bottom: -6px; left: -6px; border: 5px solid transparent; border-top: 6px solid var(--gold); border-left: 5px solid transparent; }
+            .grid5 { grid-template-columns: repeat(3, 1fr); }
+            .grid3 { grid-template-columns: repeat(2, 1fr); }
+            .grid4 { grid-template-columns: repeat(2, 1fr); }
+            .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+        }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 34px; }
+            h2.sec-title { font-size: 28px; }
+            .stat-item .num { font-size: 36px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .stat-item { padding: 16px 0; }
+            .stat-item:not(:last-child) { border-right: none; border-bottom: 1px solid var(--line); }
+            .grid5, .grid3, .grid4 { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: 1fr; }
+            .boundary-items { grid-template-columns: 1fr; }
+            .compliance-row { gap: 24px; }
+            .proof .sep { display: none; }
+            .proof { gap: 12px; }
+            nav .nav-links a.link { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav><div class="wrap">
+    <a href="#"><img src="https://lucenia.io/img/lucenia-logo.png" alt="Lucenia"></a>
+    <div class="nav-links">
+        <a href="https://lucenia.io/docs" class="link" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+        <a href="https://cloud.lucenia.io" class="link">Sign In</a>
+        <a href="mailto:sales@lucenia.io" class="cta-nav">Get a Demo</a>
+    </div>
+</div></nav>
+
+<!-- Hero -->
+<div class="hero-wrapper">
+<div class="wrap">
+<section class="hero">
+    <h1>Private AI.<br>One stack. <em>Your boundary.</em></h1>
+    <p class="sub">Search, retrieval, models, connectors, agents, and operations — entirely within your perimeter. Deploy in minutes. <strong>90% less token spend.</strong></p>
+    <div class="btns">
+        <a href="mailto:sales@lucenia.io" class="btn-p">Get a Demo</a>
+        <a href="https://cloud.lucenia.io" class="btn-s">Deploy Now</a>
+    </div>
+</section>
+</div>
+</div>
+
+<!-- Trust boundary -->
+<section class="section"><div class="wrap">
+    <div class="sec-head">
+        <p class="eyebrow eyebrow-blue">Under your control</p>
+        <h2 class="sec-title">Your trust boundary. <em>Your AI.</em></h2>
+        <p class="sec-desc">Lucenia keeps your data inside the boundary. Public LLMs get context — never the source.</p>
+    </div>
+
+    <div class="trust-diagram">
+        <!-- Inside boundary -->
+        <div class="td-inside">
+            <div class="td-header">Your Trust Boundary</div>
+            <div class="td-body">
+                <div class="td-sources">
+                    <div class="td-src"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Applications</div>
+                    <div class="td-src"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>APIs</div>
+                </div>
+                <div class="td-center">
+                    <div class="td-lucenia"><img src="https://lucenia.io/img/lucenia-icon.png" alt="Lucenia"></div>
+                    <div class="td-caps">Full-text / Vector<br>Hybrid / Real-time</div>
+                </div>
+                <div class="td-llm">
+                    <div class="td-llm-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14a4 4 0 0 1-8 0"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/></svg></div>
+                    <strong>Private LLM</strong>
+                    <span>On-prem / BYO / Private</span>
+                </div>
+            </div>
+            <div class="td-infra">
+                <div class="td-infra-col">
+                    <div class="td-infra-label">Enterprise Data</div>
+                    <div class="td-infra-logos">
+                        <span>Salesforce</span><span>Slack</span><span>Jira</span><span>GitHub</span><span>Drive</span>
+                    </div>
+                </div>
+                <div class="td-infra-col">
+                    <div class="td-infra-label">Infrastructure</div>
+                    <div class="td-infra-logos">
+                        <span>AWS</span><span>Azure</span><span>GCP</span><span>On-Prem</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="td-arrow">
+            <div class="td-arrow-line"></div>
+            <div class="td-arrow-label">Context only<br>No data</div>
+        </div>
+
+        <!-- Outside -->
+        <div class="td-outside">
+            <div class="td-header">Outside</div>
+            <div class="td-outside-body">
+                <div class="td-outside-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                <strong>Public LLM</strong>
+                <span>ChatGPT / Claude / etc.</span>
+            </div>
+        </div>
+    </div>
+</div></section>
+
+<!-- Tiered routing -->
+<section class="section section-dark"><div class="wrap">
+    <div class="split">
+        <div>
+            <p class="eyebrow eyebrow-gold">Cost</p>
+            <h2 class="sec-title">The right model for <em>every task.</em></h2>
+            <p class="sec-desc">Most queries don't need a frontier model. Lucenia's tiered routing sends each task to the cheapest model that handles it — local first, reasoning when needed, frontier only when required.</p>
+        </div>
+        <div>
+            <div class="tiers">
+                <div class="tier t1">
+                    <div class="badge">1</div>
+                    <div class="body"><strong>Local models</strong><span>Handle most queries. Free. Inside your boundary.</span></div>
+                    <div class="cost">$</div>
+                </div>
+                <div class="tier t2">
+                    <div class="badge">2</div>
+                    <div class="body"><strong>Reasoning models</strong><span>Complex analysis. Only when local can't.</span></div>
+                    <div class="cost">$$</div>
+                </div>
+                <div class="tier t3">
+                    <div class="badge">3</div>
+                    <div class="body"><strong>Frontier models</strong><span>Context only. No data sent. Last resort.</span></div>
+                    <div class="cost">$$$</div>
+                </div>
+            </div>
+            <div class="routing-stat">
+                <div class="big">90%</div>
+                <div class="note">average reduction in token spend across enterprise deployments</div>
+            </div>
+        </div>
+    </div>
+</div></section>
+
+<!-- Platform -->
+<section class="section section-alt"><div class="wrap">
+    <div class="sec-head">
+        <p class="eyebrow eyebrow-blue">The platform</p>
+        <h2 class="sec-title">Five studios. <em>One boundary.</em></h2>
+        <p class="sec-desc">From retrieval to agents to production — governed, secure, and entirely within your perimeter.</p>
+    </div>
+    <div class="grid5">
+        <div class="card">
+            <div class="ico ico-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <h3>Retrieval</h3>
+            <p>Hybrid search across full-text, vector, and semantic — in one index.</p>
+        </div>
+        <div class="card">
+            <div class="ico ico-g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24"/></svg></div>
+            <h3>Connectors</h3>
+            <p>Pre-built for Slack, Drive, Jira, Confluence, S3, and custom sources.</p>
+        </div>
+        <div class="card">
+            <div class="ico ico-v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <h3>Models</h3>
+            <p>Bring your own or use hosted. Runs in your environment, not ours.</p>
+        </div>
+        <div class="card">
+            <div class="ico ico-p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h3>Agents</h3>
+            <p>Build from templates or custom. MCP-native. Full audit trail.</p>
+        </div>
+        <div class="card">
+            <div class="ico ico-c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+            <h3>Operations</h3>
+            <p>Monitoring, scaling, patching, uptime — fully managed pipeline.</p>
+        </div>
+    </div>
+</div></section>
+
+<!-- Use cases -->
+<section class="section"><div class="wrap">
+    <div class="sec-head">
+        <p class="eyebrow eyebrow-blue">Use cases</p>
+        <h2 class="sec-title">Agents that work <em>inside the boundary.</em></h2>
+        <p class="sec-desc">Pre-built templates or fully custom. Every interaction grounded by your private data, governed by your policies.</p>
+    </div>
+    <div class="grid3">
+        <div class="use-card">
+            <span class="use-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <h3>Research</h3>
+            <p>Deep search across internal docs, contracts, and knowledge bases. Answers grounded in your data, not the internet.</p>
+        </div>
+        <div class="use-card">
+            <span class="use-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <h3>Coding</h3>
+            <p>Code generation, review, and refactoring grounded in your codebase and internal standards.</p>
+        </div>
+        <div class="use-card">
+            <span class="use-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <h3>Support</h3>
+            <p>Customer-facing and internal support agents that pull from your real docs, tickets, and runbooks.</p>
+        </div>
+        <div class="use-card">
+            <span class="use-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <h3>Workflow</h3>
+            <p>Multi-step automation across systems. Approvals, routing, data transforms — orchestrated by agents.</p>
+        </div>
+        <div class="use-card">
+            <span class="use-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
+            <h3>Analytics</h3>
+            <p>Natural language queries over your data warehouse. Dashboards and reports from conversation.</p>
+        </div>
+        <div class="use-card">
+            <span class="use-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+            <h3>Your agent</h3>
+            <p>Build anything. Full SDK, MCP protocol, and templates. Your logic, your data, your boundary.</p>
+        </div>
+    </div>
+</div></section>
+
+<!-- Deploy -->
+<section class="section section-alt"><div class="wrap">
+    <div class="sec-head">
+        <p class="eyebrow eyebrow-blue">Deploy anywhere</p>
+        <h2 class="sec-title">Your infrastructure. <em>Your rules.</em></h2>
+        <p class="sec-desc">Same platform, same API, every environment. From managed cloud to fully air-gapped.</p>
+    </div>
+    <div class="grid4">
+        <div class="deploy-card">
+            <div class="d-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+            <h3>Lucenia Cloud</h3>
+            <p>Managed SaaS. Up in minutes. We handle ops.</p>
+        </div>
+        <div class="deploy-card">
+            <div class="d-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+            <h3>Self-hosted</h3>
+            <p>Your servers, your control. Full platform on-prem.</p>
+        </div>
+        <div class="deploy-card">
+            <div class="d-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>BYOC</h3>
+            <p>Bring your own cloud. AWS, GCP, Azure — your VPC.</p>
+        </div>
+        <div class="deploy-card">
+            <div class="d-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3>Air-gapped</h3>
+            <p>No internet. No external calls. Fully isolated.</p>
+        </div>
+    </div>
+</div></section>
+
+<!-- Credibility -->
+<section class="section"><div class="wrap">
+    <div class="split">
+        <div>
+            <p class="eyebrow eyebrow-gold">Who built this</p>
+            <h2 class="sec-title">Built by the people who <em>built the category.</em></h2>
+            <p class="sec-desc">Lucenia was founded by Nicholas Knize, creator of OpenSearch, former principal engineer at AWS, and the architect behind enterprise search infrastructure used by thousands of organizations worldwide.</p>
+        </div>
+        <div>
+            <ul class="cred-list">
+                <li>
+                    <div class="cred-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    Created OpenSearch — the open-source search engine powering enterprises globally
+                </li>
+                <li>
+                    <div class="cred-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    O'Reilly published author on search architecture and distributed systems
+                </li>
+                <li>
+                    <div class="cred-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    8 patents in search, retrieval, and distributed computing
+                </li>
+                <li>
+                    <div class="cred-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    Fortune 500 deployments across finance, healthcare, and defense
+                </li>
+                <li>
+                    <div class="cred-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    Elastic and OpenSearch are crumbling — Lucenia is what comes next
+                </li>
+            </ul>
+        </div>
+    </div>
+</div></section>
+
+<!-- Compliance -->
+<div class="wrap">
+    <section class="compliance">
+        <div class="compliance-row">
+            <div class="c-item"><div class="c-badge">SOC2</div><div class="c-label">SOC 2 Type II</div></div>
+            <div class="c-item"><div class="c-badge">HIPAA</div><div class="c-label">HIPAA Ready</div></div>
+            <div class="c-item"><div class="c-badge">GDPR</div><div class="c-label">GDPR Compliant</div></div>
+            <div class="c-item"><div class="c-badge">FED</div><div class="c-label">FedRAMP Ready</div></div>
+            <div class="c-item"><div class="c-badge">ISO</div><div class="c-label">ISO 27001</div></div>
+        </div>
+    </section>
+</div>
+
+<!-- Bottom CTA -->
+<section class="bottom-cta"><div class="wrap">
+    <h2>Your data. Your models. Your call.</h2>
+    <p class="sub">No external endpoints. No data egress. Deploy anywhere.</p>
+    <div class="btns">
+        <a href="https://cloud.lucenia.io" class="btn-w">Deploy Now</a>
+        <a href="mailto:sales@lucenia.io" class="btn-o">Talk to Sales</a>
+    </div>
+</div></section>
+
+<!-- Footer -->
+<footer><div class="wrap">
+    <div class="foot-grid">
+        <div class="foot-brand">
+            <img src="https://lucenia.io/img/lucenia-logo.png" alt="Lucenia">
+            <p>The private AI platform. Built by the creator of OpenSearch.</p>
+        </div>
+        <div class="foot-col">
+            <h4>Product</h4>
+            <a href="https://lucenia.io/docs">Documentation</a>
+            <a href="https://cloud.lucenia.io">Lucenia Cloud</a>
+        </div>
+        <div class="foot-col">
+            <h4>Company</h4>
+            <a href="https://lucenia.io/why-lucenia">About</a>
+            <a href="https://lucenia.io/trust">Trust &amp; Security</a>
+            <a href="mailto:sales@lucenia.io">Contact</a>
+        </div>
+        <div class="foot-col">
+            <h4>Legal</h4>
+            <a href="https://lucenia.io/privacy">Privacy</a>
+            <a href="https://lucenia.io/terms">Terms</a>
+        </div>
+    </div>
+    <div class="copyright">&copy; 2026 Lucenia, Inc. All rights reserved.</div>
+</div></footer>
+
+</body>
+</html>
