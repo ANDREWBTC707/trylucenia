@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cut your AI retrieval costs 40% - Lucenia</title>
+<meta name="description" content="AI gets expensive when every prompt depends on bloated retrieval infrastructure. See what Lucenia can save with our live calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FFFFFF; --bg-soft:#F8FAFC; --bg-deep:#0F172A;
+  --ink:#0F172A; --text:#334155; --text-mute:#64748B; --text-light:#94A3B8;
+  --primary:#2D86C6; --primary-light:#63B2D6; --primary-deep:#1E6BA8;
+  --teal:#267272; --rust:#B23A0E;
+  --hairline:#E2E8F0; --hairline-soft:#F1F5F9; --surface:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(15,23,42,0.04);
+  --shadow:0 1px 3px rgba(15,23,42,0.04),0 4px 12px rgba(15,23,42,0.04);
+  --shadow-lg:0 10px 40px rgba(15,23,42,0.08);
+  --shadow-blue:0 8px 24px rgba(45,134,198,0.18);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --max:1200px; --radius:8px; --radius-lg:16px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+
+.nav{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline);z-index:50}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;color:var(--ink);letter-spacing:-0.01em}
+.brand img{width:26px;height:auto}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--text)}
+.nav-links a{transition:color 200ms var(--ease)}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta-group{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-family:var(--sans);font-size:14px;font-weight:500;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:all 200ms var(--ease);letter-spacing:-0.005em;white-space:nowrap}
+.btn-primary{background:var(--primary);color:white;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-deep);border-color:var(--primary-deep);transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--hairline)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--bg-soft)}
+.btn-lg{padding:14px 28px;font-size:15px}
+.btn .arrow{transition:transform 200ms var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+.container{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(99,178,214,0.12) 0%,transparent 70%);pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:880px}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--primary);letter-spacing:0.02em;margin-bottom:28px;padding:6px 14px;background:rgba(45,134,198,0.08);border-radius:100px;border:1px solid rgba(45,134,198,0.2)}
+.tagline::before{content:'';width:6px;height:6px;background:var(--primary);border-radius:50%}
+h1.display{font-size:clamp(40px,5.8vw,68px);line-height:1.05;letter-spacing:-0.025em;font-weight:700;color:var(--ink);margin-bottom:24px}
+h1.display .accent{color:var(--primary)}
+.hero-sub{font-size:19px;line-height:1.6;color:var(--text);max-width:60ch;margin-bottom:36px}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+.hero-proof{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:32px 0 0;border-top:1px solid var(--hairline);position:relative;z-index:1}
+.proof-cell .num{font-family:var(--mono);font-size:36px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);display:block;line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.proof-cell .num.accent{color:var(--primary)}
+.proof-cell .label{font-size:14px;color:var(--text-mute);line-height:1.45;max-width:22ch}
+
+.section{padding:96px 0}
+.section-soft{background:var(--bg-soft)}
+.section-head{max-width:720px;margin-bottom:56px}
+.section-tagline{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--primary);margin-bottom:16px}
+h2.section-title{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;color:var(--ink);margin-bottom:20px}
+h2.section-title .accent{color:var(--primary)}
+.section-lede{font-size:18px;line-height:1.6;color:var(--text);max-width:60ch}
+
+.calc{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-lg)}
+.calc-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--hairline)}
+.calc-head .title{font-size:13px;font-weight:500;color:var(--text-mute)}
+.calc-head .title strong{color:var(--ink);font-weight:600}
+.calc-toggles{display:inline-flex;background:var(--bg-soft);border:1px solid var(--hairline);border-radius:var(--radius);padding:4px}
+.calc-toggle{font-family:var(--sans);font-size:13px;font-weight:500;padding:6px 14px;background:transparent;border:none;border-radius:6px;cursor:pointer;color:var(--text-mute);transition:all 200ms var(--ease)}
+.calc-toggle.active{background:white;color:var(--ink);box-shadow:var(--shadow-sm)}
+
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-bottom:36px}
+.slider-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px;display:block}
+.slider-readout{font-family:var(--mono);font-size:48px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.slider-readout .unit{font-size:20px;color:var(--text-mute);margin-left:4px;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--hairline);border-radius:100px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--primary);border:3px solid white;border-radius:50%;cursor:grab;box-shadow:0 2px 8px rgba(45,134,198,0.4);transition:transform 150ms var(--ease)}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.15);cursor:grabbing}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--primary);border:3px solid white;border-radius:50%;cursor:grab;box-shadow:0 2px 8px rgba(45,134,198,0.4)}
+.slider-ticks{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--text-light)}
+
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.compare-col{background:var(--bg-soft);border:1px solid var(--hairline);border-radius:var(--radius);padding:24px;position:relative}
+.compare-col[data-best="true"]{background:linear-gradient(180deg,rgba(45,134,198,0.04) 0%,rgba(45,134,198,0) 60%);border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),0 8px 24px rgba(45,134,198,0.12)}
+.compare-col .vendor{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:14px}
+.compare-col .vendor strong{color:var(--ink);font-weight:600}
+.compare-col .tag{font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:3px 8px;color:white;border-radius:100px}
+.compare-col[data-vendor="elastic"] .tag{background:var(--rust)}
+.compare-col[data-vendor="opensearch"] .tag{background:var(--text-mute)}
+.compare-col[data-best="true"] .tag{background:var(--primary)}
+.compare-col .total{font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.compare-col[data-best="true"] .total{color:var(--primary)}
+.compare-col .per{font-size:12px;color:var(--text-mute);margin-bottom:20px}
+.compare-col .lineitem{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-top:1px solid var(--hairline);font-variant-numeric:tabular-nums}
+.compare-col .lineitem span:first-child{color:var(--text-mute);font-size:12px}
+.compare-col .lineitem span:last-child{color:var(--ink);font-weight:500;font-family:var(--mono)}
+.compare-col .delta{margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline);font-size:12px;color:var(--text-mute);font-variant-numeric:tabular-nums}
+.compare-col[data-best="true"] .delta{color:var(--primary);font-weight:600}
+
+.calc-bars{margin-top:28px;padding-top:28px;border-top:1px solid var(--hairline)}
+.calc-bars .bar-row{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;gap:16px;margin-bottom:12px;font-size:13px}
+.bar-row .vendor-name{color:var(--text-mute);font-weight:500}
+.bar-row .bar-track{height:10px;background:var(--bg-soft);border-radius:100px;position:relative;overflow:hidden}
+.bar-row .bar-fill{height:100%;background:var(--rust);border-radius:100px;transition:width 600ms var(--ease)}
+.bar-row[data-vendor="opensearch"] .bar-fill{background:var(--text-light)}
+.bar-row[data-best="true"] .bar-fill{background:linear-gradient(90deg,var(--primary) 0%,var(--primary-light) 100%)}
+.bar-row .bar-value{text-align:right;font-family:var(--mono);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.calc-cta{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding:24px 28px;background:linear-gradient(135deg,var(--bg-deep) 0%,#1E293B 100%);color:white;border-radius:var(--radius);gap:24px;flex-wrap:wrap}
+.calc-cta-text{font-size:18px;font-weight:500;color:white}
+.calc-cta-text strong{font-family:var(--mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;color:var(--primary-light)}
+.calc-cta .btn-primary{background:white;color:var(--ink);border-color:white}
+.calc-cta .btn-primary:hover{background:var(--primary-light);border-color:var(--primary-light);color:var(--ink)}
+
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}
+.reason{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:32px;transition:all 240ms var(--ease)}
+.reason:hover{border-color:var(--primary-light);transform:translateY(-2px);box-shadow:var(--shadow)}
+.reason .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:rgba(45,134,198,0.1);color:var(--primary);border-radius:8px;font-family:var(--mono);font-weight:600;font-size:14px;margin-bottom:20px}
+.reason h3{font-size:21px;line-height:1.25;letter-spacing:-0.01em;font-weight:600;color:var(--ink);margin-bottom:12px}
+.reason h3 .accent{color:var(--primary)}
+.reason p{color:var(--text);font-size:15px;line-height:1.6}
+
+.testimonial-wrap{background:var(--bg-soft);padding:96px 0}
+.testimonial{max-width:880px;margin:0 auto;text-align:center;padding:0 32px}
+.testimonial .quote-mark{font-family:Georgia,serif;font-size:72px;line-height:1;color:var(--primary);margin-bottom:8px;font-weight:600}
+.quote{font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-0.015em;font-weight:500;color:var(--ink);margin-bottom:32px}
+.quote .accent{color:var(--primary)}
+.attribution{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.attr-badge{background:white;border:1px solid var(--hairline);border-radius:100px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--primary);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.attr-name{font-size:14px;color:var(--text)}
+.attr-name strong{color:var(--ink);font-weight:600}
+
+.demo-section{padding:96px 0;background:linear-gradient(180deg,var(--bg-deep) 0%,#1E293B 100%);color:white;position:relative;overflow:hidden}
+.demo-section::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(45,134,198,0.2) 0%,transparent 70%);pointer-events:none}
+.demo-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.demo-left .section-tagline{color:var(--primary-light)}
+.demo-left h2.section-title{color:white}
+.demo-left .section-lede{color:rgba(255,255,255,0.7)}
+.demo-features{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+.demo-feature{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,0.85)}
+.demo-feature::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:rgba(45,134,198,0.2);color:var(--primary-light);border-radius:50%;font-size:12px;font-weight:600;flex-shrink:0}
+
+.form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);padding:40px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.form-step{display:none}
+.form-step.active{display:block;animation:stepFade 400ms var(--ease)}
+@keyframes stepFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.form-progress{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.5);margin-bottom:24px;font-family:var(--mono)}
+.form-progress .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2)}
+.form-progress .dot.active{background:var(--primary-light)}
+.form-progress .step-text strong{color:white;font-weight:600}
+.form-step h3{font-size:26px;line-height:1.2;letter-spacing:-0.015em;font-weight:600;color:white;margin-bottom:24px}
+.form-field{margin-bottom:18px}
+.form-field label{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,0.6);margin-bottom:6px}
+.form-field input,.form-field select{width:100%;padding:12px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);color:white;font-family:var(--sans);font-size:15px;outline:none;transition:all 200ms var(--ease)}
+.form-field input::placeholder{color:rgba(255,255,255,0.3)}
+.form-field input:focus,.form-field select:focus{border-color:var(--primary-light);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(99,178,214,0.2)}
+.form-field select option{background:var(--bg-deep);color:white}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid>.form-field{margin-bottom:0}
+.form-submit{margin-top:28px;width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:var(--radius);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:all 200ms var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.form-submit:hover{background:var(--primary-light);transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.form-success .check{width:56px;height:56px;border-radius:50%;background:rgba(45,134,198,0.2);display:flex;align-items:center;justify-content:center;color:var(--primary-light);font-size:28px;margin-bottom:24px}
+
+footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px;font-size:14px;border-top:1px solid rgba(255,255,255,0.05)}
+.foot-inner{max-width:var(--max);margin:0 auto;padding:0 32px}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-brand{display:flex;align-items:center;gap:10px;color:white;font-weight:600;font-size:18px}
+.foot-brand img{width:22px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a{transition:color 200ms var(--ease)}
+.foot-links a:hover{color:var(--primary-light)}
+
+.fade-in{opacity:0;transform:translateY(12px);animation:fadeIn 700ms var(--ease) forwards}
+.fade-in.d1{animation-delay:80ms}.fade-in.d2{animation-delay:160ms}.fade-in.d3{animation-delay:240ms}.fade-in.d4{animation-delay:320ms}.fade-in.d5{animation-delay:400ms}
+@keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:900px){
+  .nav-inner{padding:14px 20px}.nav-links{display:none}
+  .container{padding:0 20px}
+  .hero{padding:56px 0 56px}
+  h1.display{font-size:36px}.hero-sub{font-size:17px}
+  .hero-proof{grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+  .proof-cell .num{font-size:28px}
+  .section{padding:64px 0}
+  h2.section-title{font-size:28px}
+  .calc{padding:24px}
+  .compare{grid-template-columns:1fr;gap:12px}
+  .slider-row{grid-template-columns:1fr;gap:16px}
+  .slider-readout{font-size:36px}
+  .calc-bars .bar-row{grid-template-columns:80px 1fr 80px;gap:10px;font-size:12px}
+  .reasons{grid-template-columns:1fr;gap:16px}
+  .demo-inner{grid-template-columns:1fr;gap:32px}
+  .form{padding:24px}
+  .form-grid{grid-template-columns:1fr}
+  .calc-cta{flex-direction:column;align-items:flex-start;padding:20px}
+  .foot-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <img src="data:image/png;base64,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" alt="Lucenia">
+      <span>Lucenia</span>
+    </a>
+    <div class="nav-links">
+      <a href="#calc">Calculator</a>
+      <a href="#why">Why AI costs</a>
+      <a href="#proof">Proof</a>
+      <a href="https://lucenia.io/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta-group">
+      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-ghost">Talk to Sales</a>
+      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="tagline fade-in">For AI Teams, CFOs &amp; VPs of Engineering</div>
+      <h1 class="display fade-in d1">Cut the cost of AI context by <span class="accent">40%.</span><br>Keep retrieval fast.</h1>
+      <p class="hero-sub fade-in d2">AI gets expensive when every answer depends on oversized indexes, always-on clusters, duplicate embeddings, and retrieval pipelines built for analytics-era workloads. Lucenia gives your agents and RAG apps a leaner context layer on the same Lucene foundation - <strong>lower storage, lower compute, predictable scale.</strong></p>
+      <div class="cta-row fade-in d3">
+        <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Book a Demo <span class="arrow">→</span></a>
+        <a href="#calc" class="btn btn-ghost btn-lg">See the AI Cost Model</a>
+      </div>
+      <div class="hero-proof fade-in d4">
+        <div class="proof-cell"><span class="num accent">40%</span><span class="label">Lower AI retrieval infrastructure cost</span></div>
+        <div class="proof-cell"><span class="num">$1.3M</span><span class="label">Annual context-layer run rate at 500TB</span></div>
+        <div class="proof-cell"><span class="num">12.5×</span><span class="label">More retrieval QPS on equivalent hardware</span></div>
+        <div class="proof-cell"><span class="num">7×</span><span class="label">More AI context scale per node</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="calc">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tagline">The AI Cost Model</div>
+      <h2 class="section-title">Move the slider. Watch AI context spend <span class="accent">compress.</span></h2>
+      <p class="section-lede">Every RAG answer, agent workflow, and semantic lookup pays the retrieval tax. Pick your corpus size and see what it costs to keep that context indexed, queryable, secure, and fast across common search backends.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-head">
+        <div class="title">Annual AI retrieval cost · <strong>moderate AWS deployment</strong> · pricing as of 09/2025</div>
+        <div class="calc-toggles">
+          <button class="calc-toggle active" data-mode="aws">AWS Cloud</button>
+          <button class="calc-toggle" data-mode="self">Self-hosted</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div>
+          <span class="slider-label">AI context corpus size</span>
+          <input type="range" id="corpus" min="10" max="2000" value="500" step="10">
+          <div class="slider-ticks"><span>10 TB</span><span>500 TB</span><span>1 PB</span><span>2 PB</span></div>
+        </div>
+        <div>
+          <span class="slider-label">Indexed for AI</span>
+          <span class="slider-readout"><span id="corpus-value">500</span><span class="unit">TB</span></span>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="compare-col" data-vendor="elastic">
+          <div class="vendor"><strong>AI on Elasticsearch</strong> <span class="tag">Most expensive</span></div>
+          <div class="total" id="elastic-total">$2.28M</div>
+          <div class="per">per year · all-in</div>
+          <div class="lineitem"><span>Infrastructure</span><span id="elastic-infra">$1.998M</span></div>
+          <div class="lineitem"><span>License (Platinum)</span><span id="elastic-license">$282K</span></div>
+          <div class="lineitem"><span>Per TB / year</span><span id="elastic-pertb">$4,560</span></div>
+          <div class="delta" id="elastic-delta">Legacy search baseline</div>
+        </div>
+        <div class="compare-col" data-vendor="opensearch">
+          <div class="vendor"><strong>AI on OpenSearch</strong> <span class="tag">Apache-2.0</span></div>
+          <div class="total" id="os-total">$2.00M</div>
+          <div class="per">per year · infra only</div>
+          <div class="lineitem"><span>Infrastructure</span><span id="os-infra">$1.998M</span></div>
+          <div class="lineitem"><span>License</span><span id="os-license">$0</span></div>
+          <div class="lineitem"><span>Per TB / year</span><span id="os-pertb">$3,996</span></div>
+          <div class="delta" id="os-delta">Avoid $282K in license overhead</div>
+        </div>
+        <div class="compare-col" data-best="true" data-vendor="lucenia">
+          <div class="vendor"><strong>Lucenia AI retrieval</strong> <span class="tag">Recommended</span></div>
+          <div class="total" id="lucenia-total">$1.31M</div>
+          <div class="per">per year · all-in</div>
+          <div class="lineitem"><span>Infrastructure</span><span id="lucenia-infra">$1.248M</span></div>
+          <div class="lineitem"><span>License</span><span id="lucenia-license">$60K</span></div>
+          <div class="lineitem"><span>Per TB / year</span><span id="lucenia-pertb">$2,617</span></div>
+          <div class="delta" id="lucenia-delta">Cut $972K from AI retrieval spend</div>
+        </div>
+      </div>
+      <div class="calc-bars">
+        <div class="bar-row" data-vendor="elastic">
+          <span class="vendor-name">Elastic</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-elastic" style="width:100%"></div></div>
+          <span class="bar-value" id="bar-elastic-val">$2.28M</span>
+        </div>
+        <div class="bar-row" data-vendor="opensearch">
+          <span class="vendor-name">OpenSearch</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-os" style="width:87.6%"></div></div>
+          <span class="bar-value" id="bar-os-val">$2.00M</span>
+        </div>
+        <div class="bar-row" data-best="true" data-vendor="lucenia">
+          <span class="vendor-name">Lucenia</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-lucenia" style="width:57.4%"></div></div>
+          <span class="bar-value" id="bar-lucenia-val">$1.31M</span>
+        </div>
+      </div>
+      <div class="calc-cta">
+        <div class="calc-cta-text">At <strong id="cta-corpus">500 TB</strong> of AI context, Lucenia can cut <strong id="cta-savings">$972K</strong> from annual retrieval spend.</div>
+        <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Talk Through Your Numbers <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tagline">Architecture, Not Token Hacks</div>
+      <h2 class="section-title">AI cost is not just tokens.<br>It's the <span class="accent">context layer.</span></h2>
+      <p class="section-lede">Prompt optimization helps, but the bigger bill often sits underneath: indexing, storage, query fanout, vector retrieval, hybrid ranking, and idle capacity. Lucenia lowers that base cost before your AI workload scales.</p>
+    </div>
+    <div class="reasons">
+      <div class="reason">
+        <div class="num">01</div>
+        <h3><span class="accent">40% smaller</span> AI indexes on disk</h3>
+        <p>Context stores grow fast when every document becomes text, vectors, metadata, and permissions. Lucenia strips analytics-era structures that do not serve retrieval, so there is less context to store and move.</p>
+      </div>
+      <div class="reason">
+        <div class="num">02</div>
+        <h3>Autoscaling for <span class="accent">agent bursts</span></h3>
+        <p>AI traffic arrives in bursts: batch evaluations, agent loops, semantic search, and user-facing RAG all spike differently. Lucenia scales to query load instead of forcing peak retrieval capacity to sit idle.</p>
+      </div>
+      <div class="reason">
+        <div class="num">03</div>
+        <h3>Predictable <span class="accent">AI unit economics</span></h3>
+        <p>AI initiatives stall when every new corpus, tenant, or agent adds another unpredictable infrastructure multiple. Lucenia keeps the retrieval layer predictable as context volume and query demand grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-wrap" id="proof">
+  <div class="testimonial">
+    <div class="quote-mark">"</div>
+    <p class="quote">Lucenia transformed our AI retrieval layer. We cut context infrastructure costs by <span class="accent">45%</span> while improving query performance by 3×. The enterprise support is exceptional.</p>
+    <div class="attribution">
+      <span class="attr-badge">45% AI cost reduction</span>
+      <span class="attr-name"><strong>Security Director</strong> - U.S. Navy</span>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="demo-inner">
+      <div class="demo-left">
+        <div class="section-tagline">Book a Demo</div>
+        <h2 class="section-title">Walk us through your AI cost curve.<br>We'll walk you through the retrieval delta.</h2>
+        <p class="section-lede">30-minute working session with a solutions engineer (not an SDR). We'll pressure-test the calculator with your corpus size, query patterns, and deployment shape, then ship you a written estimate within 48 hours.</p>
+        <div class="demo-features">
+          <div class="demo-feature">Solutions engineer, not SDR</div>
+          <div class="demo-feature">Tailored AI retrieval estimate within 48 hours</div>
+          <div class="demo-feature">Cost plan for your corpus, agents, and stack</div>
+          <div class="demo-feature">No purchase commitment</div>
+        </div>
+      </div>
+      <form class="form" id="demoForm" name="cost-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return false;">
+        <input type="hidden" name="form-name" value="cost-demo">
+        <input type="hidden" name="campaign" value="cost">
+        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+        <div class="form-step active" data-step="1">
+          <div class="form-progress">
+            <span class="dot active"></span><span class="dot"></span>
+            <span class="step-text">Step <strong>1</strong> of 2 · work email</span>
+          </div>
+          <h3>Where should we send your AI retrieval estimate?</h3>
+          <div class="form-field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required>
+          </div>
+          <button type="button" class="form-submit" onclick="nextStep()">Continue <span class="arrow">→</span></button>
+        </div>
+        <div class="form-step" data-step="2">
+          <div class="form-progress">
+            <span class="dot active"></span><span class="dot active"></span>
+            <span class="step-text">Step <strong>2</strong> of 2 · about your AI workload</span>
+          </div>
+          <h3>Three quick questions. We'll model the context cost.</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="lead_name" placeholder="First last">
+            </div>
+            <div class="form-field">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" placeholder="Company">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="role">Your role</label>
+            <select id="role" name="role">
+              <option>VP / Director of Engineering</option>
+              <option>CFO / Finance</option>
+              <option>Platform / Infrastructure Lead</option>
+              <option>Architect</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="corpus-sel">Estimated AI context corpus</label>
+              <select id="corpus-sel" name="corpus_size">
+                <option>&lt; 50 TB</option><option>50–250 TB</option>
+                <option>250 TB – 1 PB</option><option>1 PB+</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="stack">Current AI retrieval stack</label>
+              <select id="stack" name="current_stack">
+                <option>Elasticsearch (self-managed)</option>
+                <option>Elastic Cloud</option>
+                <option>OpenSearch (self-managed)</option>
+                <option>Amazon OpenSearch Service</option>
+                <option>Solr</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="form-submit" onclick="submitForm()">Book the working session <span class="arrow">→</span></button>
+        </div>
+        <div class="form-step" data-step="3">
+          <div class="form-success">
+            <div class="check">✓</div>
+            <div class="form-progress">
+              <span class="dot active"></span><span class="dot active"></span>
+              <span class="step-text"><strong>Confirmed</strong></span>
+            </div>
+            <h3>We'll be in touch within one business day.</h3>
+            <p style="color:rgba(255,255,255,0.7);margin-top:12px;line-height:1.6">Book time with Justin Petsche to review your estimate and talk through the working session.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img src="data:image/png;base64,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" alt="Lucenia">
+        <span>Lucenia</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://lucenia.io/platform">Platform</a>
+        <a href="https://lucenia.io/pricing">Pricing</a>
+        <a href="https://docs.lucenia.io">Docs</a>
+        <a href="https://lucenia.io/trust">Trust</a>
+        <a href="mailto:gtm@lucenia.io">Contact</a>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);font-size:13px;color:rgba(255,255,255,0.4)">© 2026 Lucenia. Enterprise search and retrieval for contextual AI.</div>
+  </div>
+</footer>
+
+<script>
+const PRICING={aws:{elastic:{perTB:4560,license:564},opensearch:{perTB:3996,license:0},lucenia:{perTB:2497,license:120}},self:{elastic:{perTB:902,license:0},opensearch:{perTB:338,license:0},lucenia:{perTB:215,license:120}}};
+let mode='aws';
+function fmt(n){if(n>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(n>=1e3)return'$'+Math.round(n/1e3)+'K';return'$'+Math.round(n).toLocaleString()}
+function fmtTB(n){if(n>=1000)return(n/1000).toFixed(1)+' PB';return n+' TB'}
+function updateCalc(){
+  const tb=parseInt(document.getElementById('corpus').value);
+  document.getElementById('corpus-value').textContent=tb;
+  const m=PRICING[mode];
+  const eInfra=m.elastic.perTB*tb,eLic=m.elastic.license*tb,eTotal=eInfra+eLic;
+  const oInfra=m.opensearch.perTB*tb,oTotal=oInfra;
+  const lInfra=m.lucenia.perTB*tb,lLic=m.lucenia.license*tb+7500,lTotal=lInfra+lLic;
+  document.getElementById('elastic-total').textContent=fmt(eTotal);
+  document.getElementById('elastic-infra').textContent=fmt(eInfra);
+  document.getElementById('elastic-license').textContent=fmt(eLic);
+  document.getElementById('elastic-pertb').textContent='$'+Math.round(eTotal/tb).toLocaleString();
+  document.getElementById('os-total').textContent=fmt(oTotal);
+  document.getElementById('os-infra').textContent=fmt(oInfra);
+  document.getElementById('os-license').textContent='$0';
+  document.getElementById('os-pertb').textContent='$'+Math.round(oTotal/tb).toLocaleString();
+  document.getElementById('os-delta').textContent='Avoid '+fmt(eTotal-oTotal)+' in license overhead';
+  document.getElementById('lucenia-total').textContent=fmt(lTotal);
+  document.getElementById('lucenia-infra').textContent=fmt(lInfra);
+  document.getElementById('lucenia-license').textContent=fmt(lLic);
+  document.getElementById('lucenia-pertb').textContent='$'+Math.round(lTotal/tb).toLocaleString();
+  document.getElementById('lucenia-delta').textContent='Cut '+fmt(eTotal-lTotal)+' from AI retrieval spend';
+  const max=eTotal;
+  document.getElementById('bar-elastic').style.width='100%';
+  document.getElementById('bar-os').style.width=(oTotal/max*100)+'%';
+  document.getElementById('bar-lucenia').style.width=(lTotal/max*100)+'%';
+  document.getElementById('bar-elastic-val').textContent=fmt(eTotal);
+  document.getElementById('bar-os-val').textContent=fmt(oTotal);
+  document.getElementById('bar-lucenia-val').textContent=fmt(lTotal);
+  document.getElementById('cta-corpus').textContent=fmtTB(tb);
+  document.getElementById('cta-savings').textContent=fmt(eTotal-lTotal);
+}
+document.getElementById('corpus').addEventListener('input',updateCalc);
+document.querySelectorAll('.calc-toggle').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.calc-toggle').forEach(b=>b.classList.remove('active'));btn.classList.add('active');mode=btn.dataset.mode;updateCalc()})});
+updateCalc();
+function nextStep(){const email=document.getElementById('email');if(!email.value||!email.value.includes('@')){email.style.borderColor='#B23A0E';return}email.style.borderColor='';document.querySelector('[data-step="1"]').classList.remove('active');document.querySelector('[data-step="2"]').classList.add('active')}
+async function submitForm(){const form=document.getElementById('demoForm');const button=form.querySelector('[data-step="2"] .form-submit');button.disabled=true;button.textContent='Submitting...';try{const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!response.ok)throw new Error('Form submission failed');window.location.href='https://calendly.com/justin-lucenia/30min'}catch(error){button.disabled=false;button.innerHTML='Book the working session <span class="arrow">→</span>';alert('Something went wrong. Please email gtm@lucenia.io directly.')}}
+</script>
+</body>
+</html>

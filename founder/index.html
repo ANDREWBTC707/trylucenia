@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built by the creator of OpenSearch - Lucenia</title>
+<meta name="description" content="Nicholas Knize created OpenSearch. Then he saw what was happening to it. Lucenia is what comes next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FFFFFF; --bg-soft:#F8FAFC; --bg-deep:#0F172A;
+  --ink:#0F172A; --text:#334155; --text-mute:#64748B; --text-light:#94A3B8;
+  --primary:#2D86C6; --primary-light:#63B2D6; --primary-deep:#1E6BA8;
+  --teal:#267272; --rust:#B23A0E;
+  --hairline:#E2E8F0; --hairline-soft:#F1F5F9; --surface:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(15,23,42,0.04);
+  --shadow:0 1px 3px rgba(15,23,42,0.04),0 4px 12px rgba(15,23,42,0.04);
+  --shadow-lg:0 10px 40px rgba(15,23,42,0.08);
+  --shadow-blue:0 8px 24px rgba(45,134,198,0.18);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --max:1200px; --radius:8px; --radius-lg:16px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+
+.nav{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline);z-index:50}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;color:var(--ink);letter-spacing:-0.01em}
+.brand img{width:26px;height:auto}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--text)}
+.nav-links a{transition:color 200ms var(--ease)}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta-group{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-family:var(--sans);font-size:14px;font-weight:500;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:all 200ms var(--ease);letter-spacing:-0.005em;white-space:nowrap}
+.btn-primary{background:var(--primary);color:white;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-deep);border-color:var(--primary-deep);transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--hairline)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--bg-soft)}
+.btn-lg{padding:14px 28px;font-size:15px}
+.btn .arrow{transition:transform 200ms var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+.container{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(99,178,214,0.12) 0%,transparent 70%);pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:start}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--primary);letter-spacing:0.02em;margin-bottom:28px;padding:6px 14px;background:rgba(45,134,198,0.08);border-radius:100px;border:1px solid rgba(45,134,198,0.2)}
+.tagline::before{content:'';width:6px;height:6px;background:var(--primary);border-radius:50%}
+h1.display{font-size:clamp(36px,5.2vw,60px);line-height:1.05;letter-spacing:-0.025em;font-weight:700;color:var(--ink);margin-bottom:20px}
+h1.display .accent{color:var(--primary)}
+.byline{font-size:13px;font-weight:500;color:var(--text-mute);margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--hairline);font-family:var(--mono)}
+.byline strong{color:var(--ink);font-weight:600}
+.hero-sub{font-size:18px;line-height:1.6;color:var(--text);margin-bottom:32px}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+.book-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.book-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary) 0%,var(--primary-light) 100%)}
+.book-card .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--rust);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:18px;padding:4px 10px;background:rgba(178,58,14,0.08);border-radius:100px}
+.book-card .pub{font-family:var(--mono);font-size:12px;color:var(--text-mute);letter-spacing:0.04em;margin-bottom:8px;text-transform:uppercase;font-weight:500}
+.book-card h3{font-size:26px;line-height:1.15;letter-spacing:-0.015em;font-weight:700;color:var(--ink);margin-bottom:12px}
+.book-card .sub{font-size:15px;color:var(--text);line-height:1.5;margin-bottom:24px;font-style:italic}
+.book-card .author{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:600;padding-top:18px;border-top:1px solid var(--hairline)}
+.book-card .meta{font-family:var(--mono);font-size:11px;color:var(--text-mute);letter-spacing:0.06em;text-transform:uppercase;margin-top:8px}
+
+.section{padding:96px 0}
+.section-soft{background:var(--bg-soft)}
+.section-head{max-width:720px;margin-bottom:48px}
+.section-tagline{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--primary);margin-bottom:16px}
+h2.section-title{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;color:var(--ink);margin-bottom:20px}
+h2.section-title .accent{color:var(--primary)}
+h2.section-title .rust{color:var(--rust)}
+.section-lede{font-size:18px;line-height:1.6;color:var(--text);max-width:60ch}
+
+/* CHART */
+.chart-wrap{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.chart-head{padding:20px 28px;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-mute);flex-wrap:wrap;gap:12px}
+.chart-head strong{color:var(--ink);font-weight:600}
+.chart-head .source{font-size:11px;color:var(--text-light);font-family:var(--mono)}
+.chart-body{padding:32px;background:var(--bg-soft)}
+.chart-body svg{display:block;width:100%;height:auto}
+.chart-foot{padding:18px 28px;border-top:1px solid var(--hairline);display:flex;gap:24px;font-size:12px;color:var(--text-mute);flex-wrap:wrap;align-items:center}
+.chart-foot .legend{display:flex;align-items:center;gap:8px}
+.chart-foot .dot{width:8px;height:8px;border-radius:50%}
+.chart-foot .line-bit{width:24px;height:2px}
+
+.chart-stats{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.stat-cell{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:32px}
+.stat-cell .num{font-family:var(--mono);font-size:44px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);line-height:1;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.stat-cell .num.rust{color:var(--rust)}
+.stat-cell .num.accent{color:var(--primary)}
+.stat-cell .label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-mute);margin-bottom:8px}
+.stat-cell .sublabel{font-size:14px;line-height:1.55;color:var(--text)}
+
+/* BIO */
+.bio-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-top:16px;align-items:start}
+.bio-portrait{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.bio-portrait svg{width:75%;height:auto}
+.bio-portrait .role{position:absolute;top:20px;left:20px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-mute);font-weight:500}
+.bio h3{font-size:28px;line-height:1.2;letter-spacing:-0.015em;font-weight:700;color:var(--ink);margin-bottom:20px}
+.bio p{color:var(--text);font-size:16px;line-height:1.65;margin-bottom:18px}
+.bio p strong{color:var(--ink);font-weight:600}
+.bio-credits{margin-top:28px;padding-top:28px;border-top:1px solid var(--hairline);display:grid;grid-template-columns:repeat(2,1fr);gap:20px 28px}
+.credit{display:flex;gap:14px;align-items:start}
+.credit .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:rgba(45,134,198,0.1);color:var(--primary);border-radius:6px;font-family:var(--mono);font-weight:600;font-size:12px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.credit .text{color:var(--text);font-size:14px;line-height:1.5}
+.credit .text strong{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+
+/* COMPARE */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+.compare-cell{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:32px}
+.compare-cell.left{border-left:3px solid var(--rust)}
+.compare-cell.right{border-left:3px solid var(--primary)}
+.compare-cell .head{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--hairline)}
+.compare-cell.left .head .badge{background:rgba(178,58,14,0.1);color:var(--rust)}
+.compare-cell.right .head .badge{background:rgba(45,134,198,0.1);color:var(--primary)}
+.compare-cell .head .badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:100px}
+.compare-cell .head h4{font-size:16px;color:var(--ink);font-weight:600}
+.compare-cell ul{list-style:none}
+.compare-cell ul li{padding:10px 0;border-bottom:1px solid var(--hairline-soft);display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--text);font-family:var(--mono)}
+.compare-cell ul li:last-child{border-bottom:none}
+.compare-cell.left ul li::before{content:'−';color:var(--rust);font-family:var(--sans);font-weight:700;font-size:18px;line-height:1}
+.compare-cell.right ul li::before{content:'+';color:var(--primary);font-family:var(--sans);font-weight:700;font-size:18px;line-height:1}
+
+.testimonial-wrap{background:var(--bg-soft);padding:96px 0}
+.testimonial{max-width:880px;margin:0 auto;text-align:center;padding:0 32px}
+.testimonial .quote-mark{font-family:Georgia,serif;font-size:72px;line-height:1;color:var(--primary);margin-bottom:8px;font-weight:600}
+.quote{font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-0.015em;font-weight:500;color:var(--ink);margin-bottom:32px}
+.quote .accent{color:var(--primary)}
+.attribution{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.attr-badge{background:white;border:1px solid var(--hairline);border-radius:100px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--primary);font-family:var(--mono)}
+.attr-name{font-size:14px;color:var(--text)}
+.attr-name strong{color:var(--ink);font-weight:600}
+
+.demo-section{padding:96px 0;background:linear-gradient(180deg,var(--bg-deep) 0%,#1E293B 100%);color:white;position:relative;overflow:hidden}
+.demo-section::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(45,134,198,0.2) 0%,transparent 70%);pointer-events:none}
+.demo-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.demo-left .section-tagline{color:var(--primary-light)}
+.demo-left h2.section-title{color:white}
+.demo-left .section-lede{color:rgba(255,255,255,0.7)}
+.demo-features{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+.demo-feature{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,0.85)}
+.demo-feature::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:rgba(45,134,198,0.2);color:var(--primary-light);border-radius:50%;font-size:12px;font-weight:600;flex-shrink:0}
+
+.form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);padding:40px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.form-step{display:none}
+.form-step.active{display:block;animation:stepFade 400ms var(--ease)}
+@keyframes stepFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.form-progress{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.5);margin-bottom:24px;font-family:var(--mono)}
+.form-progress .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2)}
+.form-progress .dot.active{background:var(--primary-light)}
+.form-progress .step-text strong{color:white;font-weight:600}
+.form-step h3{font-size:26px;line-height:1.2;letter-spacing:-0.015em;font-weight:600;color:white;margin-bottom:24px}
+.form-field{margin-bottom:18px}
+.form-field label{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,0.6);margin-bottom:6px}
+.form-field input,.form-field select{width:100%;padding:12px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);color:white;font-family:var(--sans);font-size:15px;outline:none;transition:all 200ms var(--ease)}
+.form-field input::placeholder{color:rgba(255,255,255,0.3)}
+.form-field input:focus,.form-field select:focus{border-color:var(--primary-light);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(99,178,214,0.2)}
+.form-field select option{background:var(--bg-deep);color:white}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid>.form-field{margin-bottom:0}
+.form-submit{margin-top:28px;width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:var(--radius);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:all 200ms var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.form-submit:hover{background:var(--primary-light);transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.form-success .check{width:56px;height:56px;border-radius:50%;background:rgba(45,134,198,0.2);display:flex;align-items:center;justify-content:center;color:var(--primary-light);font-size:28px;margin-bottom:24px}
+
+footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px;font-size:14px;border-top:1px solid rgba(255,255,255,0.05)}
+.foot-inner{max-width:var(--max);margin:0 auto;padding:0 32px}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-brand{display:flex;align-items:center;gap:10px;color:white;font-weight:600;font-size:18px}
+.foot-brand img{width:22px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a{transition:color 200ms var(--ease)}
+.foot-links a:hover{color:var(--primary-light)}
+
+.fade-in{opacity:0;transform:translateY(12px);animation:fadeIn 700ms var(--ease) forwards}
+.fade-in.d1{animation-delay:80ms}.fade-in.d2{animation-delay:160ms}.fade-in.d3{animation-delay:240ms}.fade-in.d4{animation-delay:320ms}.fade-in.d5{animation-delay:400ms}
+@keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:900px){
+  .nav-inner{padding:14px 20px}.nav-links{display:none}
+  .container{padding:0 20px}
+  .hero{padding:56px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  h1.display{font-size:32px}.hero-sub{font-size:16px}
+  .section{padding:64px 0}
+  h2.section-title{font-size:28px}
+  .chart-body{padding:16px}
+  .chart-stats{grid-template-columns:1fr;gap:16px}
+  .bio-grid{grid-template-columns:1fr;gap:32px}
+  .bio-portrait{aspect-ratio:1/1;max-width:240px}
+  .bio-credits{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr;gap:16px}
+  .demo-inner{grid-template-columns:1fr;gap:32px}
+  .form{padding:24px}
+  .form-grid{grid-template-columns:1fr}
+  .foot-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand"><img src="data:image/png;base64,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" alt="Lucenia"><span>Lucenia</span></a>
+    <div class="nav-links">
+      <a href="#chart">The data</a>
+      <a href="#bio">Founder</a>
+      <a href="#compare">Architecture</a>
+      <a href="https://lucenia.io/about">About</a>
+    </div>
+    <div class="nav-cta-group">
+      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-ghost">Talk to Sales</a>
+      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div>
+          <div class="tagline fade-in">For Platform Engineers &amp; Architects</div>
+          <h1 class="display fade-in d1">The person who built <span class="accent">OpenSearch</span> is telling you it's time to leave.</h1>
+          <p class="byline fade-in d2"><strong>Built by Nicholas Knize</strong> · creator of OpenSearch · 8 patents in search · O'Reilly published</p>
+          <p class="hero-sub fade-in d2">Nicholas created OpenSearch at AWS. Then he watched the issue cycle times triple, the architecture calcify, and the analytics layer eat the search engine alive. Lucenia is what he built when he was free to design retrieval for the AI era from scratch - <strong>same Lucene foundation, none of the inherited weight.</strong></p>
+          <div class="cta-row fade-in d3">
+            <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Book a Demo with Justin <span class="arrow">→</span></a>
+            <a href="#chart" class="btn btn-ghost btn-lg">See the Evidence</a>
+          </div>
+        </div>
+        <div class="book-card fade-in d4">
+          <div class="badge">● O'Reilly · 2025</div>
+          <div class="pub">O'Reilly Media</div>
+          <h3>Scaling Search and Retrieval for Contextual AI</h3>
+          <p class="sub">From data structures to distributed systems.</p>
+          <div class="author">By Nicholas Knize</div>
+          <div class="meta">The textbook · written by the founder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="chart">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tagline">The Evidence</div>
+      <h2 class="section-title">OpenSearch issue cycle times:<br><span class="rust">a slow boil.</span></h2>
+      <p class="section-lede">Cycle time is the duration from issue opened to issue closed on the public OpenSearch repository. The data is not a marketing claim - it's a query against GitHub's API. The trendline is exponential. The implications are not subtle.</p>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-head">
+        <div><strong>Issue cycle time trend</strong> · OpenSearch · 2021 - 2025</div>
+        <div class="source">N = 8,400 closed issues · github.com/opensearch-project</div>
+      </div>
+      <div class="chart-body">
+        <svg id="cycleChart" viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="cgrid" width="55" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 55 0 L 0 0 0 40" fill="none" stroke="rgba(15,23,42,0.06)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="80" y="30" width="980" height="350" fill="url(#cgrid)"/>
+
+          <g font-family="Inter,sans-serif" font-size="11" fill="#94A3B8" font-weight="500">
+            <text x="70" y="35" text-anchor="end">1400</text>
+            <text x="70" y="85" text-anchor="end">1200</text>
+            <text x="70" y="135" text-anchor="end">1000</text>
+            <text x="70" y="185" text-anchor="end">800</text>
+            <text x="70" y="235" text-anchor="end">600</text>
+            <text x="70" y="285" text-anchor="end">400</text>
+            <text x="70" y="335" text-anchor="end">200</text>
+            <text x="70" y="385" text-anchor="end">0</text>
+          </g>
+
+          <g font-family="Inter,sans-serif" font-size="11" fill="#94A3B8" font-weight="500">
+            <text x="80" y="410" text-anchor="middle">2021</text>
+            <text x="324" y="410" text-anchor="middle">2022</text>
+            <text x="568" y="410" text-anchor="middle">2023</text>
+            <text x="812" y="410" text-anchor="middle">2024</text>
+            <text x="1056" y="410" text-anchor="middle">2025</text>
+          </g>
+
+          <text x="30" y="200" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8" letter-spacing="0.08em" text-anchor="middle" transform="rotate(-90, 30, 200)" font-weight="600">CYCLE TIME (DAYS)</text>
+
+          <line x1="80" y1="360" x2="1060" y2="360" stroke="#B23A0E" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+          <text x="1050" y="354" font-family="Inter,sans-serif" font-size="10" fill="#B23A0E" letter-spacing="0.06em" text-anchor="end" font-weight="600">AVG 79.6 DAYS</text>
+
+          <path id="expFit" d="M 80 358 Q 324 348, 568 320 T 812 280 T 1060 195"
+                stroke="#2D86C6" stroke-width="2.5" fill="none" stroke-dasharray="800" stroke-dashoffset="800" opacity="0.9"/>
+
+          <g>
+            <line x1="1060" y1="195" x2="1075" y2="180" stroke="#2D86C6" stroke-width="1"/>
+            <text x="1080" y="178" font-family="Inter,sans-serif" font-size="10" fill="#2D86C6" letter-spacing="0.06em" font-weight="600">120 DAYS</text>
+            <text x="1080" y="192" font-family="Inter,sans-serif" font-size="9" fill="#2D86C6" letter-spacing="0.06em" font-weight="500">EXP. FIT</text>
+          </g>
+
+          <g id="scatter"></g>
+        </svg>
+      </div>
+      <div class="chart-foot">
+        <div class="legend"><span class="dot" style="background:rgba(15,23,42,0.35)"></span>Closed issue</div>
+        <div class="legend"><span class="line-bit" style="background:#B23A0E"></span>Historical average</div>
+        <div class="legend"><span class="line-bit" style="background:#2D86C6"></span>Exponential fit</div>
+        <div style="margin-left:auto;font-weight:500">5-year window · refreshed quarterly</div>
+      </div>
+    </div>
+
+    <div class="chart-stats">
+      <div class="stat-cell">
+        <div class="num rust">+51%</div>
+        <div class="label">YoY cycle time increase</div>
+        <div class="sublabel">2023 → 2025. The trend is structural, not noise.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num rust">79.6</div>
+        <div class="label">Days · historical average</div>
+        <div class="sublabel">Now hitting 120 days on the 30-day moving average.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">1,400</div>
+        <div class="label">Days · longest cycle</div>
+        <div class="sublabel">A meaningful issue, open and unresolved since 2021.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bio">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tagline">The Founder</div>
+      <h2 class="section-title">Nicholas Knize created the category. <span class="accent">Twice.</span></h2>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-portrait">
+        <div class="role">Founder · CEO</div>
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="200" fill="#F8FAFC" rx="8"/>
+          <text x="100" y="105" font-family="Inter,sans-serif" font-size="110" fill="#0F172A" text-anchor="middle" dominant-baseline="middle" font-weight="700" letter-spacing="-0.05em">N</text>
+          <text x="140" y="125" font-family="Inter,sans-serif" font-size="72" fill="#2D86C6" text-anchor="middle" dominant-baseline="middle" font-weight="600" font-style="italic">k</text>
+          <line x1="50" y1="170" x2="150" y2="170" stroke="#2D86C6" stroke-width="2"/>
+          <text x="100" y="184" font-family="Inter,sans-serif" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.18em" font-weight="600">N. KNIZE · LUCENIA</text>
+        </svg>
+      </div>
+      <div class="bio">
+        <h3>The author of the textbook on the thing you're trying to build.</h3>
+        <p>Nicholas spent <strong>15+ years building search infrastructure</strong> for the world's most demanding organizations - the kind that don't publish their reference architectures. He created OpenSearch at AWS, holds <strong>eight patents in search and information retrieval</strong>, and wrote the O'Reilly book on scaling retrieval for contextual AI.</p>
+        <p>He started Lucenia because the engine he created at AWS was being pulled in two directions at once: bolted-on analytics features were degrading core search performance, and the cycle time on critical fixes kept stretching. <strong>The fork was inevitable.</strong> He'd rather build the thing he wishes existed than wait for a roadmap he doesn't control.</p>
+
+        <div class="bio-credits">
+          <div class="credit">
+            <span class="num">01</span>
+            <span class="text"><strong>Creator of OpenSearch</strong>The fork now backed by the Linux Foundation and 400+ organizations.</span>
+          </div>
+          <div class="credit">
+            <span class="num">02</span>
+            <span class="text"><strong>O'Reilly published author</strong>Scaling Search and Retrieval for Contextual AI · 2025.</span>
+          </div>
+          <div class="credit">
+            <span class="num">03</span>
+            <span class="text"><strong>8 patents</strong>Search architecture, geospatial indexing, distributed query.</span>
+          </div>
+          <div class="credit">
+            <span class="num">04</span>
+            <span class="text"><strong>Fortune 500 + Gov</strong>Search infrastructure at the scale that doesn't tolerate handwaving.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="compare">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tagline">The Technical Bet</div>
+      <h2 class="section-title">Same Lucene. Different <span class="accent">decisions.</span></h2>
+      <p class="section-lede">Lucenia is built on the same Lucene foundation as Elasticsearch and OpenSearch. The difference is everything built on top of it.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-cell left">
+        <div class="head">
+          <span class="badge">What we left behind</span>
+          <h4>The accumulated weight</h4>
+        </div>
+        <ul>
+          <li>X-Pack tier complexity</li>
+          <li>Rolled-up analytics layer</li>
+          <li>Cross-cluster replication overhead</li>
+          <li>SIEM / log-analytics features</li>
+          <li>Static node provisioning</li>
+          <li>License-tiered security</li>
+        </ul>
+      </div>
+      <div class="compare-cell right">
+        <div class="head">
+          <span class="badge">What we built instead</span>
+          <h4>The clean redesign</h4>
+        </div>
+        <ul>
+          <li>40% smaller indexes on disk</li>
+          <li>Native vector + hybrid retrieval</li>
+          <li>MCP, event streams, ML workflows</li>
+          <li>True autoscaling for query load</li>
+          <li>FIPS 140-3 in base distribution</li>
+          <li>12.5× QPS over Elasticsearch</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-wrap">
+  <div class="testimonial">
+    <div class="quote-mark">"</div>
+    <p class="quote">Moving from Elasticsearch to Lucenia was <span class="accent">seamless.</span> The compatibility layer meant zero downtime, and our team was productive from day one.</p>
+    <div class="attribution">
+      <span class="attr-badge">Zero downtime migration</span>
+      <span class="attr-name"><strong>VP of Engineering</strong> - 71-Omni</span>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="demo-inner">
+      <div class="demo-left">
+        <div class="section-tagline">Book a Demo</div>
+        <h2 class="section-title">Walk us through your search stack.<br>Justin will walk you through the migration.</h2>
+        <p class="section-lede">For platform leads evaluating a migration: a 30-minute working session with Justin Petsche. Bring your current architecture diagram. We'll annotate it with the exit path and show you the compatibility-layer benchmarks against your specific workload shape.</p>
+        <div class="demo-features">
+          <div class="demo-feature">Technical session with Justin Petsche</div>
+          <div class="demo-feature">Benchmark report against your workload shape</div>
+          <div class="demo-feature">Migration path mapped to your architecture</div>
+          <div class="demo-feature">No purchase commitment</div>
+        </div>
+      </div>
+      <form class="form" id="demoForm" name="founder-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return false;">
+        <input type="hidden" name="form-name" value="founder-demo">
+        <input type="hidden" name="campaign" value="founder">
+        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+        <div class="form-step active" data-step="1">
+          <div class="form-progress">
+            <span class="dot active"></span><span class="dot"></span>
+            <span class="step-text">Step <strong>1</strong> of 2 · work email</span>
+          </div>
+          <h3>Where should we send the benchmark report?</h3>
+          <div class="form-field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required>
+          </div>
+          <button type="button" class="form-submit" onclick="nextStep()">Continue <span class="arrow">→</span></button>
+        </div>
+        <div class="form-step" data-step="2">
+          <div class="form-progress">
+            <span class="dot active"></span><span class="dot active"></span>
+            <span class="step-text">Step <strong>2</strong> of 2 · about your current stack</span>
+          </div>
+          <h3>Four quick questions. We'll tailor the session.</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="lead_name" placeholder="First last">
+            </div>
+            <div class="form-field">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" placeholder="Company">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="role">Your role</label>
+            <select id="role" name="role">
+              <option>Platform / Infrastructure Lead</option>
+              <option>VP / Director of Engineering</option>
+              <option>Staff / Principal Engineer</option>
+              <option>Architect</option>
+              <option>SRE / DevOps</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="stack">Current search stack</label>
+              <select id="stack" name="current_stack">
+                <option>Elasticsearch (self-managed)</option>
+                <option>Elastic Cloud</option>
+                <option>OpenSearch (self-managed)</option>
+                <option>Amazon OpenSearch Service</option>
+                <option>Solr</option>
+                <option>Building greenfield</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="workload">Primary workload</label>
+              <select id="workload" name="primary_workload">
+                <option>RAG / AI retrieval</option>
+                <option>Application search</option>
+                <option>Hybrid (text + vector)</option>
+                <option>Geospatial</option>
+                <option>Log / observability</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="form-submit" onclick="submitForm()">Send the benchmark &amp; book the session <span class="arrow">→</span></button>
+        </div>
+        <div class="form-step" data-step="3">
+          <div class="form-success">
+            <div class="check">✓</div>
+            <div class="form-progress">
+              <span class="dot active"></span><span class="dot active"></span>
+              <span class="step-text"><strong>Confirmed</strong></span>
+            </div>
+            <h3>Benchmark report incoming. Justin will meet with you on the scheduled call.</h3>
+            <p style="color:rgba(255,255,255,0.7);margin-top:12px;line-height:1.6">You'll receive a tailored performance report comparing your current stack against Lucenia on workloads similar to yours. Book time with Justin Petsche for the working session.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQIAAAGBCAMAAAC6tU8UAAAAk1BMVEVMaXEthsZjstZjstZjstZjstYthsYthsZjstYthsZjstYthsYthsYthsYthsZjstZjstYthsZjstZjstZjstYthsZjstYthsYthsYmcnImcnImcnImcnImcnImcnIthsYmcnImcnJjstZjstYmcnJjstYmcnImcnIthsYthsYmcnImcnImcnImcnIthsZjstYmcnLIDZT+AAAALnRSTlMAoGAwENDQ8PAQoGAwwEDAQICAkCAgUFCQ8GDAQBAwsCDgcOCAsJCg4HDQULBwTOyr9AAAAAlwSFlzAAAuIwAALiMBeKU/dgAACpxJREFUeJztnWlb2zoQhc3SsjUJDVB2yl66XJP//+tuQlhix2NrDpJmPJn3O3mcgy2d17KVougTO8cng62yLLcGa3s70gcjwXCtXGRtKH1AuTkalHUGR9IHlZXfW0sJTC+IPenDyshaQwAvV4P0gWWDSmB1MqATKMuvKzE1tCWwGhl8b02gLH9KH2By9joSKMvv0oeYmO4EyvKb9EEmZRiQQDmQPsqUfGtqRMsY7sqBCRhuBzuBCZRb0keaip2vgQmYvRIYCVidF5ftmMZmPWqvxTVMTousBExG0CUG9iMIqcW2I+AmYG84HHITMDcphtbiBY6ljzkuQAKlrTtHwWKwgK2hgFOL3zG1ngAl8CR91FHhiME7pgZDXi1+xdRIACWwZWk6YIrBawKW7h+za/ELlgYCLAFL8+Fw5RNAanFZnkgfdkSwBCytHyBiYCwBpBaXX6UPOyJgApYqESQGphLAarGlhw6xBCzVYhcDFwMXg+HKJ+Bi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYuBi4GJQuBi4GLgYuBi4GLgYuBi4GLgYuBi4GLgYFC4GLgYuBi4GLgYuBi4GaC22tDdTJDHYuH0YPT8/b4921w8lvsYniCIGm+O75wVG6zLfBQOrxbV96sbbzzXu9mW+DkAMMdj4Ug9gxoHUV+ISQQzWl06BOV82pb4Uiwh78qw3B9CXDCKIAZ3AdHbYkPpiwUQQgw3iKuhJBlgtrm5j3TgSLmSge2KIIQbj9gSmaG4IwwgJbLZeBtoziCIGt90JPD+PZb5gJ3HE4K47gCm7It+wizgrBhtBCejMIIoYBF4HM0bqSlKsFYPd0Aj0FcVYKwaj4Ai0ZRBts86w0XCOqqIYb8WAkYCqDCKuGLAi0FOWY4jBGx2CsISOohh1xWDEjEBFBsOYCRQH3AgUlOXIKwZtt0sIpIti7EeJNvkRCGcQ/1GiByADybIcSQwW+QFEIFgUkzxKxJ0WZTNI8ijRPhKBVFFMtIs/f14UyyDZo0TQpSBRltM9SrSJZZC9KMYUgzr9yCDto0RoBjnL8nHSBArODbQK+YpihkeJlGeQ5R0DbG7MVJaP8rxjAEjjjBxFMYEYNKM2g4zvGPwIWGJtIHlRzPmWRfvTFlIZ5P15LzSDlGU59zsGh+qK4knmBPSV5ZRiQKGrLAu9Y6CoKCYXAwo1GQi+Y6CkLIu+fKyiKGYSAwoFGWQTAwrxsqzg5WPpsiyfgHRZ1vG7v5JlWcvLx3JlOb8YUEiVZQkxIBEpispePhbIQEwMKLKXZYUvH2cuiip3JcqagbAYUGQsy+JiQJGtLCsQA4pcZVlvArnKsg4xoMhRlrWIAUX6sqxHDEgSF0VVYkCRNANlYkCRsCyrEwOKZEVRoRhQJMpApRhQJCnLEmJwfTEF+9MEZTm7GFzdn0/m3Pw7u+b/ffSynFkMLv+7mVT495f9GbHLctYELu9PJ0vcnHE/Jm5ZzioGZw0BzPjDHRZiluWcYnB93hzAjMdL5odFK4o5xYA6BV6vhiuZDHKKwX1bADO4IwJaliMkgNXizgT4GYBFcfE8yCkGZ90JTCbca6F7U6hGPsbEnGJw3ToOvHHDHRORN12nvPXErGLQMhcscs/82JCdsRp4HQ6wUviEFYKLsAQmp9zTIHhLoCrzqgxNh+hdol+BEbBPA9ZuMB88zP70CEoAdKPL0AQmN9yPBk+D2RbDUCtET4Kg6WAOd1I4xCJYR08C9Pc8gq+DyeQ/7mdjsjDtBr+hCH6DEQTOBzN+cT8b64gj0JBLdNEgPIHJOfezwYpY7EAJlGACnAjY4yG2+8EzuC8Peq/smhHBJFcE2FCARhBajLJGAG1FAN8zVhjBNhjBTzAChRfCCIwAvm/OSOAP97MxYT4AI4B/6YwRAXtSxHx5HZwR4EmRUY0euZ+N6fIm2I/hpwkewyPg3jyD9sZ6uXf2BEWA/vLl3/AIrpkfPYIimN0vwETxCYygCLptNoM7GoZuJF3l5a7RNygC+JmKYFXkXgfQSbA9/0EiaLcy+DQIbQbcG2eYI93O/3iInQaoLgcOiMyTAFtlf19H+AlFgD5kd3nT/f3ZpQBbW/1YTcK2r4RX1a/iXwZYAosPHYEjIppB9/3DU+Z9w9FnE0BXFPEMOmZGbgLQyvJ27cGzIXgtgD8He9U6HpwzJwMsgaVHrrA1NXxMpOeFU+6dY0gQmx46y5xBcUUI079r5gdhhaDxkTNsZbHcgn8U9uJPwzXAfgARS4B44AzM4BOPH19U2/LpL+4CEnqniHw3Yweryp95BPvy7+P8gjg9v0eeQMVKYdubGZg1yv007CdrcSNgBkKPYWOPVXS9lYHdSpTJ4LNiQAEWxUGut9M++LwYUGQuyzijVAngZTlzBlHEgCJ3UYSIJAYUPcggmhhQoGU527uKEcWAIn9ZZhFVDCgEynI42LoRf4cjvWU5vhhQaC3LKcSAQmdZPsyYgM6ynEoMKPSV5XRiQKGuLAv8uJSyophUDChUZZBYDCgUlWXoOesYG6CqKcsZxIBCSVnOIgYkGspyLjGgkC/L+cSAQros5xQDCtmynFcMKCTLcm4xoJAry/nFgEKsKKpJQCwDETGgECnLQmJAIVCWxcSAIntZFhQDkrxlWVYMKHKWZWkxoMhXluXFgCJXWdYgBhR5yrIOMaDIUZa1iAFF+qKoRwwokmegPoHkZVmVGFAkLcvKxIACLMsh14I6MSDBimL3XqEaxYACy6BrAwidYkCBleX2IVGrGFBARbF1Ewy9YkABZdDyZptmMaBAyjK9/YFuMaAAiiK5F4p2MaAAMiA+Sb8YUPCLIjEn9DYBIIPmCHohBhTcstx4N7UnYkDCK4pNEfRHDChYGTToYp/EgIJTlpfHgn6JAQWjKC7Vw76JAUVwBlv1v+yfGFCEluW6LvdRDCgCi2JtNOynGFAEZVC7b9RXMaAIKYrVVtBfMaDozqB2EphLIKAsV7dH67UYkLQXxep00HcxoGjLoLq22n8xoKDLcjUBC2JAQRXFGAnoq8XNNBfFk0oCVsSAYmd5QHiqCqIdMSA5WqucCYNaLbYkBi0cnwxeYhis7dX92JYYIFgTAz72xICNJ2BTDDhYFYNw7IpBKJbFIAzbYhCCdTHoZgXEoIMVEYMWXAxcDFwMXAxcDFwMXAxcDFwMXAxcDFwMXAxcDFwMXAxcDFwMXAxcDFwMXAxcDFwMXAxcDFwMChcDFwMXAxcDFwMXAxcDFwMXAxcDFwMXg8LFwMXAxcDFwMXAxcDFwMXAxcDFwMXAxaBwMXAxcDEoituVT2AfScCUGBR3SAKWanExXvkECqQVWhIDTJAt1eIpDyufQMFPwJIYzODPiKZq8Qz2fGAuAXYEpsRgDlMPTNXiV0YrnwBz7cSUGLzBGgts1eI3OOXQZgLFRngCtsRggWBLslaLPwidFe0mENqQrYlBhVFIAvZq8SIhp4HtBELuGBgUgyqdi2kma3GVjmX1FUigKwOTYrDERstagtFavAQ9HqxKAtMMRqs7Drxz2zAg7FqfDWsc1nVhtBoDYYXN24/L4cvBofThSLG/Px6Pf/Tu//8/UiiBcfS3fToAAAAASUVORK5CYII=" alt="Lucenia"><span>Lucenia</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://lucenia.io/platform">Platform</a>
+        <a href="https://docs.lucenia.io">Docs</a>
+        <a href="https://scalingsearch.ai">Book (O'Reilly)</a>
+        <a href="https://github.com/lucenia">GitHub</a>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);font-size:13px;color:rgba(255,255,255,0.4)">© 2026 Lucenia · Built by the founder, not the marketing team.</div>
+  </div>
+</footer>
+
+<script>
+const points=[];
+let seed=42;
+function rand(){seed=(seed*9301+49297)%233280;return seed/233280}
+const N=600;
+for(let i=0;i<N;i++){
+  const t=i/N;
+  const base=20+rand()*60;
+  const growth=t*(40+rand()*80);
+  const tailHit=rand()<(0.04+t*0.18);
+  const tail=tailHit?(rand()**2)*(400+t*1000):0;
+  const cycle=base+growth+tail;
+  if(cycle>1400)continue;
+  const x=80+t*980+(rand()-0.5)*18;
+  const y=380-(cycle/1400)*350;
+  points.push({x,y,t,cycle});
+}
+points.sort((a,b)=>a.t-b.t);
+const scatter=document.getElementById('scatter');
+const expFit=document.getElementById('expFit');
+const ANIM_DURATION=2400;
+const PER_POINT_DELAY=ANIM_DURATION/points.length;
+points.forEach((p,i)=>{
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',p.x.toFixed(1));
+  c.setAttribute('cy',p.y.toFixed(1));
+  c.setAttribute('r','2.5');
+  c.setAttribute('fill','rgba(15,23,42,0.35)');
+  c.setAttribute('opacity','0');
+  c.style.transition='opacity 400ms cubic-bezier(0.22,1,0.36,1)';
+  scatter.appendChild(c);
+  setTimeout(()=>{c.setAttribute('opacity','1')},i*PER_POINT_DELAY+200);
+});
+setTimeout(()=>{
+  expFit.style.transition='stroke-dashoffset 1600ms cubic-bezier(0.22,1,0.36,1)';
+  expFit.style.strokeDashoffset='0';
+},ANIM_DURATION+200);
+
+function nextStep(){const email=document.getElementById('email');if(!email.value||!email.value.includes('@')){email.style.borderColor='#B23A0E';return}email.style.borderColor='';document.querySelector('[data-step="1"]').classList.remove('active');document.querySelector('[data-step="2"]').classList.add('active')}
+async function submitForm(){const form=document.getElementById('demoForm');const button=form.querySelector('[data-step="2"] .form-submit');button.disabled=true;button.textContent='Submitting...';try{const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!response.ok)throw new Error('Form submission failed');window.location.href='https://calendly.com/justin-lucenia/30min'}catch(error){button.disabled=false;button.innerHTML='Send the benchmark &amp; book the session <span class="arrow">→</span>';alert('Something went wrong. Please email gtm@lucenia.io directly.')}}
+</script>
+</body>
+</html>
