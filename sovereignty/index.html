@@ -203,8 +203,8 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
       <a href="https://lucenia.io/trust">Trust</a>
     </div>
     <div class="nav-cta-group">
-      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-ghost">Talk to Sales</a>
-      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary">Book a Demo</a>
+      <a href="#demo" class="btn btn-ghost">Talk to Sales</a>
+      <a href="#demo" class="btn btn-primary">Book a Demo</a>
     </div>
   </div>
 </nav>
@@ -216,7 +216,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
       <h1 class="display fade-in d1">Your AI memory should <span class="rust">never</span> leave your perimeter.</h1>
       <p class="hero-sub fade-in d2">When context leaves your trust boundary, <strong>custody leaves with it. When custody leaves, control leaves.</strong> Lucenia is the retrieval layer that stays inside - on your VPC, your colo, your air-gap. The model can be a commodity. Your proprietary context is not.</p>
       <div class="cta-row fade-in d3">
-        <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Book a Demo <span class="arrow">→</span></a>
+        <a href="#demo" class="btn btn-primary btn-lg">Book a Demo <span class="arrow">→</span></a>
         <a href="#architecture" class="btn btn-ghost btn-lg">See the Architecture</a>
       </div>
 
@@ -466,85 +466,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
           <div class="demo-feature">No purchase commitment</div>
         </div>
       </div>
-      <form class="form" id="demoForm" name="sovereignty-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return false;">
-        <input type="hidden" name="form-name" value="sovereignty-demo">
-        <input type="hidden" name="campaign" value="sovereignty">
-        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
-        <div class="form-step active" data-step="1">
-          <div class="form-progress">
-            <span class="dot active"></span><span class="dot"></span>
-            <span class="step-text">Step <strong>1</strong> of 2 · work email</span>
-          </div>
-          <h3>Where should we send the security packet?</h3>
-          <div class="form-field">
-            <label for="email">Work email</label>
-            <input type="email" id="email" name="email" placeholder="you@company.com" required>
-          </div>
-          <button type="button" class="form-submit" onclick="nextStep()">Continue <span class="arrow">→</span></button>
-        </div>
-        <div class="form-step" data-step="2">
-          <div class="form-progress">
-            <span class="dot active"></span><span class="dot active"></span>
-            <span class="step-text">Step <strong>2</strong> of 2 · about your environment</span>
-          </div>
-          <h3>Four quick questions. We'll prepare the packet.</h3>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="name">Your name</label>
-              <input type="text" id="name" name="lead_name" placeholder="First last">
-            </div>
-            <div class="form-field">
-              <label for="company">Organization</label>
-              <input type="text" id="company" name="company" placeholder="Organization">
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="role">Your role</label>
-            <select id="role" name="role">
-              <option>CISO / VP Security</option>
-              <option>Security Architect</option>
-              <option>Compliance / GRC</option>
-              <option>Platform Lead</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="env">Target environment</label>
-              <select id="env" name="target_environment">
-                <option>Air-gapped / on-prem</option>
-                <option>BYOC (AWS / Azure / GCP)</option>
-                <option>FedRAMP / IL5</option>
-                <option>Hybrid</option>
-                <option>Evaluating</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="framework">Primary framework</label>
-              <select id="framework" name="primary_framework">
-                <option>SOC 2 Type II</option>
-                <option>FedRAMP</option>
-                <option>HIPAA</option>
-                <option>PCI-DSS</option>
-                <option>ISO 27001</option>
-                <option>Other</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" class="form-submit" onclick="submitForm()">Send the packet &amp; book the call <span class="arrow">→</span></button>
-        </div>
-        <div class="form-step" data-step="3">
-          <div class="form-success">
-            <div class="check">✓</div>
-            <div class="form-progress">
-              <span class="dot active"></span><span class="dot active"></span>
-              <span class="step-text"><strong>Confirmed</strong></span>
-            </div>
-            <h3>Packet on the way. Solutions engineer follows within one business day.</h3>
-            <p style="color:rgba(255,255,255,0.7);margin-top:12px;line-height:1.6">You'll receive the SOC 2 Type II report, FIPS 140-3 validation, and zero-trust architecture brief at the email you provided. Book time with Justin Petsche for the working session.</p>
-          </div>
-        </div>
-      </form>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/justin-lucenia/30min?month=2026-07" style="min-width:320px;height:720px;border-radius:var(--radius-lg);overflow:hidden;background:#fff"></div>
     </div>
   </div>
 </section>
@@ -566,9 +488,6 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
   </div>
 </footer>
 
-<script>
-function nextStep(){const email=document.getElementById('email');if(!email.value||!email.value.includes('@')){email.style.borderColor='#B23A0E';return}email.style.borderColor='';document.querySelector('[data-step="1"]').classList.remove('active');document.querySelector('[data-step="2"]').classList.add('active')}
-async function submitForm(){const form=document.getElementById('demoForm');const button=form.querySelector('[data-step="2"] .form-submit');button.disabled=true;button.textContent='Submitting...';try{const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!response.ok)throw new Error('Form submission failed');window.location.href='https://calendly.com/justin-lucenia/30min'}catch(error){button.disabled=false;button.innerHTML='Send the packet &amp; book the call <span class="arrow">→</span>';alert('Something went wrong. Please email gtm@lucenia.io directly.')}}
-</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>

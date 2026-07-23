@@ -223,8 +223,8 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
       <a href="https://lucenia.io/pricing">Pricing</a>
     </div>
     <div class="nav-cta-group">
-      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-ghost">Talk to Sales</a>
-      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary">Book a Demo</a>
+      <a href="#demo" class="btn btn-ghost">Talk to Sales</a>
+      <a href="#demo" class="btn btn-primary">Book a Demo</a>
     </div>
   </div>
 </nav>
@@ -236,7 +236,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
       <h1 class="display fade-in d1">Cut the cost of AI context by <span class="accent">40%.</span><br>Keep retrieval fast.</h1>
       <p class="hero-sub fade-in d2">AI gets expensive when every answer depends on oversized indexes, always-on clusters, duplicate embeddings, and retrieval pipelines built for analytics-era workloads. Lucenia gives your agents and RAG apps a leaner context layer on the same Lucene foundation - <strong>lower storage, lower compute, predictable scale.</strong></p>
       <div class="cta-row fade-in d3">
-        <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Book a Demo <span class="arrow">→</span></a>
+        <a href="#demo" class="btn btn-primary btn-lg">Book a Demo <span class="arrow">→</span></a>
         <a href="#calc" class="btn btn-ghost btn-lg">See the AI Cost Model</a>
       </div>
       <div class="hero-proof fade-in d4">
@@ -323,7 +323,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
       </div>
       <div class="calc-cta">
         <div class="calc-cta-text">At <strong id="cta-corpus">500 TB</strong> of AI context, Lucenia can cut <strong id="cta-savings">$972K</strong> from annual retrieval spend.</div>
-        <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Talk Through Your Numbers <span class="arrow">→</span></a>
+        <a href="#demo" class="btn btn-primary btn-lg">Talk Through Your Numbers <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
@@ -381,81 +381,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
           <div class="demo-feature">No purchase commitment</div>
         </div>
       </div>
-      <form class="form" id="demoForm" name="cost-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return false;">
-        <input type="hidden" name="form-name" value="cost-demo">
-        <input type="hidden" name="campaign" value="cost">
-        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
-        <div class="form-step active" data-step="1">
-          <div class="form-progress">
-            <span class="dot active"></span><span class="dot"></span>
-            <span class="step-text">Step <strong>1</strong> of 2 · work email</span>
-          </div>
-          <h3>Where should we send your AI retrieval estimate?</h3>
-          <div class="form-field">
-            <label for="email">Work email</label>
-            <input type="email" id="email" name="email" placeholder="you@company.com" required>
-          </div>
-          <button type="button" class="form-submit" onclick="nextStep()">Continue <span class="arrow">→</span></button>
-        </div>
-        <div class="form-step" data-step="2">
-          <div class="form-progress">
-            <span class="dot active"></span><span class="dot active"></span>
-            <span class="step-text">Step <strong>2</strong> of 2 · about your AI workload</span>
-          </div>
-          <h3>Three quick questions. We'll model the context cost.</h3>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="name">Your name</label>
-              <input type="text" id="name" name="lead_name" placeholder="First last">
-            </div>
-            <div class="form-field">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" placeholder="Company">
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="role">Your role</label>
-            <select id="role" name="role">
-              <option>VP / Director of Engineering</option>
-              <option>CFO / Finance</option>
-              <option>Platform / Infrastructure Lead</option>
-              <option>Architect</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="corpus-sel">Estimated AI context corpus</label>
-              <select id="corpus-sel" name="corpus_size">
-                <option>&lt; 50 TB</option><option>50–250 TB</option>
-                <option>250 TB – 1 PB</option><option>1 PB+</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="stack">Current AI retrieval stack</label>
-              <select id="stack" name="current_stack">
-                <option>Elasticsearch (self-managed)</option>
-                <option>Elastic Cloud</option>
-                <option>OpenSearch (self-managed)</option>
-                <option>Amazon OpenSearch Service</option>
-                <option>Solr</option><option>Other</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" class="form-submit" onclick="submitForm()">Book the working session <span class="arrow">→</span></button>
-        </div>
-        <div class="form-step" data-step="3">
-          <div class="form-success">
-            <div class="check">✓</div>
-            <div class="form-progress">
-              <span class="dot active"></span><span class="dot active"></span>
-              <span class="step-text"><strong>Confirmed</strong></span>
-            </div>
-            <h3>We'll be in touch within one business day.</h3>
-            <p style="color:rgba(255,255,255,0.7);margin-top:12px;line-height:1.6">Book time with Justin Petsche to review your estimate and talk through the working session.</p>
-          </div>
-        </div>
-      </form>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/justin-lucenia/30min?month=2026-07" style="min-width:320px;height:720px;border-radius:var(--radius-lg);overflow:hidden;background:#fff"></div>
     </div>
   </div>
 </section>
@@ -518,8 +444,7 @@ function updateCalc(){
 document.getElementById('corpus').addEventListener('input',updateCalc);
 document.querySelectorAll('.calc-toggle').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.calc-toggle').forEach(b=>b.classList.remove('active'));btn.classList.add('active');mode=btn.dataset.mode;updateCalc()})});
 updateCalc();
-function nextStep(){const email=document.getElementById('email');if(!email.value||!email.value.includes('@')){email.style.borderColor='#B23A0E';return}email.style.borderColor='';document.querySelector('[data-step="1"]').classList.remove('active');document.querySelector('[data-step="2"]').classList.add('active')}
-async function submitForm(){const form=document.getElementById('demoForm');const button=form.querySelector('[data-step="2"] .form-submit');button.disabled=true;button.textContent='Submitting...';try{const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!response.ok)throw new Error('Form submission failed');window.location.href='https://calendly.com/justin-lucenia/30min'}catch(error){button.disabled=false;button.innerHTML='Book the working session <span class="arrow">→</span>';alert('Something went wrong. Please email gtm@lucenia.io directly.')}}
 </script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>

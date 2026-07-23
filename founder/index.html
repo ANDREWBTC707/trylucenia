@@ -217,8 +217,8 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
       <a href="https://lucenia.io/about">About</a>
     </div>
     <div class="nav-cta-group">
-      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-ghost">Talk to Sales</a>
-      <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary">Book a Demo</a>
+      <a href="#demo" class="btn btn-ghost">Talk to Sales</a>
+      <a href="#demo" class="btn btn-primary">Book a Demo</a>
     </div>
   </div>
 </nav>
@@ -233,7 +233,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
           <p class="byline fade-in d2"><strong>Built by Nicholas Knize</strong> · creator of OpenSearch · 8 patents in search · O'Reilly published</p>
           <p class="hero-sub fade-in d2">Nicholas created OpenSearch at AWS. Then he watched the issue cycle times triple, the architecture calcify, and the analytics layer eat the search engine alive. Lucenia is what he built when he was free to design retrieval for the AI era from scratch - <strong>same Lucene foundation, none of the inherited weight.</strong></p>
           <div class="cta-row fade-in d3">
-            <a href="https://calendly.com/justin-lucenia/30min" class="btn btn-primary btn-lg">Book a Demo with Justin <span class="arrow">→</span></a>
+            <a href="#demo" class="btn btn-primary btn-lg">Book a Demo with Justin <span class="arrow">→</span></a>
             <a href="#chart" class="btn btn-ghost btn-lg">See the Evidence</a>
           </div>
         </div>
@@ -446,87 +446,7 @@ footer{background:var(--bg-deep);color:rgba(255,255,255,0.6);padding:48px 0 32px
           <div class="demo-feature">No purchase commitment</div>
         </div>
       </div>
-      <form class="form" id="demoForm" name="founder-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return false;">
-        <input type="hidden" name="form-name" value="founder-demo">
-        <input type="hidden" name="campaign" value="founder">
-        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
-        <div class="form-step active" data-step="1">
-          <div class="form-progress">
-            <span class="dot active"></span><span class="dot"></span>
-            <span class="step-text">Step <strong>1</strong> of 2 · work email</span>
-          </div>
-          <h3>Where should we send the benchmark report?</h3>
-          <div class="form-field">
-            <label for="email">Work email</label>
-            <input type="email" id="email" name="email" placeholder="you@company.com" required>
-          </div>
-          <button type="button" class="form-submit" onclick="nextStep()">Continue <span class="arrow">→</span></button>
-        </div>
-        <div class="form-step" data-step="2">
-          <div class="form-progress">
-            <span class="dot active"></span><span class="dot active"></span>
-            <span class="step-text">Step <strong>2</strong> of 2 · about your current stack</span>
-          </div>
-          <h3>Four quick questions. We'll tailor the session.</h3>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="name">Your name</label>
-              <input type="text" id="name" name="lead_name" placeholder="First last">
-            </div>
-            <div class="form-field">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" placeholder="Company">
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="role">Your role</label>
-            <select id="role" name="role">
-              <option>Platform / Infrastructure Lead</option>
-              <option>VP / Director of Engineering</option>
-              <option>Staff / Principal Engineer</option>
-              <option>Architect</option>
-              <option>SRE / DevOps</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="stack">Current search stack</label>
-              <select id="stack" name="current_stack">
-                <option>Elasticsearch (self-managed)</option>
-                <option>Elastic Cloud</option>
-                <option>OpenSearch (self-managed)</option>
-                <option>Amazon OpenSearch Service</option>
-                <option>Solr</option>
-                <option>Building greenfield</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="workload">Primary workload</label>
-              <select id="workload" name="primary_workload">
-                <option>RAG / AI retrieval</option>
-                <option>Application search</option>
-                <option>Hybrid (text + vector)</option>
-                <option>Geospatial</option>
-                <option>Log / observability</option>
-                <option>Other</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" class="form-submit" onclick="submitForm()">Send the benchmark &amp; book the session <span class="arrow">→</span></button>
-        </div>
-        <div class="form-step" data-step="3">
-          <div class="form-success">
-            <div class="check">✓</div>
-            <div class="form-progress">
-              <span class="dot active"></span><span class="dot active"></span>
-              <span class="step-text"><strong>Confirmed</strong></span>
-            </div>
-            <h3>Benchmark report incoming. Justin will meet with you on the scheduled call.</h3>
-            <p style="color:rgba(255,255,255,0.7);margin-top:12px;line-height:1.6">You'll receive a tailored performance report comparing your current stack against Lucenia on workloads similar to yours. Book time with Justin Petsche for the working session.</p>
-          </div>
-        </div>
-      </form>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/justin-lucenia/30min?month=2026-07" style="min-width:320px;height:720px;border-radius:var(--radius-lg);overflow:hidden;background:#fff"></div>
     </div>
   </div>
 </section>
@@ -585,9 +505,7 @@ setTimeout(()=>{
   expFit.style.transition='stroke-dashoffset 1600ms cubic-bezier(0.22,1,0.36,1)';
   expFit.style.strokeDashoffset='0';
 },ANIM_DURATION+200);
-
-function nextStep(){const email=document.getElementById('email');if(!email.value||!email.value.includes('@')){email.style.borderColor='#B23A0E';return}email.style.borderColor='';document.querySelector('[data-step="1"]').classList.remove('active');document.querySelector('[data-step="2"]').classList.add('active')}
-async function submitForm(){const form=document.getElementById('demoForm');const button=form.querySelector('[data-step="2"] .form-submit');button.disabled=true;button.textContent='Submitting...';try{const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!response.ok)throw new Error('Form submission failed');window.location.href='https://calendly.com/justin-lucenia/30min'}catch(error){button.disabled=false;button.innerHTML='Send the benchmark &amp; book the session <span class="arrow">→</span>';alert('Something went wrong. Please email gtm@lucenia.io directly.')}}
 </script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>
